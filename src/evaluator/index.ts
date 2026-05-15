@@ -5,6 +5,7 @@ import { escapeHtml } from "../utils/escape-html";
 import { evalExpression } from "./eval-expression";
 import { evalFor } from "./eval-for";
 import { evalIf } from "./eval-if";
+import { evalInclude } from "./eval-include";
 import { evalSet } from "./eval-set";
 import { evalText } from "./eval-text";
 import type { EvalContext } from "./types";
@@ -35,8 +36,7 @@ export const evaluate = (node: ASTNode, ctx: EvalContext): string => {
       return evalSet(node, ctx);
     }
     case "Include": {
-      // TODO: Implement in eval-include.ts
-      return "";
+      return evalInclude(node, ctx, evaluate);
     }
     case "RawBlock": {
       // TODO: Implement in eval-raw-block.ts
