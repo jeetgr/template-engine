@@ -1,12 +1,29 @@
+import { isWhitespace } from "../utils/is-whitespace";
 import { scanCloseDelimiter } from "./scan-close-delimiter";
 import { scanIdent } from "./scan-ident";
 import { scanNumber } from "./scan-number";
 import { scanOpenDelimiter } from "./scan-open-delimiter";
+import { scanOperator } from "./scan-operator";
 import { scanString } from "./scan-string";
 import { scanText } from "./scan-text";
-import { addToken, advance, isAtEnd } from "./state";
+import { addToken, advance, currentChar, isAtEnd } from "./state";
 import { TOKEN_TYPES } from "./token-types";
 import type { LexerState, Token } from "./types";
+
+const scanCode = (state: LexerState): void => {
+  if (isWhitespace(currentChar(state))) {
+    advance(state);
+    return;
+  }
+
+  if (scanCloseDelimiter(state)) return;
+  if (scanIdent(state)) return;
+  if (scanNumber(state)) return;
+  if (scanString(state)) return;
+  if (scanOperator(state)) return;
+
+  advance(state);
+};
 
 export const tokenize = (input: string): Token[] => {
   const state: LexerState = {
@@ -29,23 +46,7 @@ export const tokenize = (input: string): Token[] => {
       continue;
     }
 
-    if (scanCloseDelimiter(state)) {
-      continue;
-    }
-
-    if (scanIdent(state)) {
-      continue;
-    }
-
-    if (scanNumber(state)) {
-      continue;
-    }
-
-    if (scanString(state)) {
-      continue;
-    }
-
-    advance(state);
+    scanCode(state);
   }
 
   addToken(state, TOKEN_TYPES.EOF, "");
