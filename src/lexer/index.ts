@@ -1,3 +1,4 @@
+import { scanText } from "./scan-text";
 import { addToken, isAtEnd } from "./state";
 import { TOKEN_TYPES } from "./token-types";
 import type { LexerState, Token } from "./types";
@@ -13,7 +14,10 @@ export const tokenize = (input: string): Token[] => {
   };
 
   while (!isAtEnd(state)) {
-    // TODO: implement the scanner
+    if (state.mode === "text") {
+      scanText(state);
+      break;
+    }
     break;
   }
 
