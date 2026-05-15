@@ -603,7 +603,7 @@ template-engine/
 | 39   | Create `src/evaluator/eval-ternary.ts`                                                           | Done   |
 | 40   | Create `src/evaluator/eval-member.ts`                                                            | Done   |
 | 41   | Create `src/evaluator/eval-expression.ts`                                                        | Done   |
-| 42   | Create `src/filters/types.ts`, `filters/index.ts` — registry + `applyFilter()`                   |
+| 42   | Create `src/filters/types.ts`, `filters/index.ts` — registry + `applyFilter()`                   | Done   |
 | 43   | Create all built-in filter files in `src/filters/`                                               |
 | 44   | Create `src/evaluator/eval-filter.ts`                                                            |
 | 45   | Create `src/evaluator/eval-if.ts`                                                                |

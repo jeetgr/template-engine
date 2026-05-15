@@ -1,5 +1,4 @@
-export type FilterFn = (value: unknown, ...args: unknown[]) => string;
-export type FilterRegistry = Record<string, FilterFn>;
+import type { FilterRegistry } from "../filters/types";
 
 export type EvalOptions = {
   baseDir?: string;
