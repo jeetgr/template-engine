@@ -6,11 +6,13 @@ export type LoopContext = {
   first: boolean;
   last: boolean;
   length: number;
+  parent?: LoopContext;
 };
 
 export const createLoopContext = (
   currentIndex: number,
   totalLength: number,
+  parent?: LoopContext,
 ): LoopContext => {
   return {
     index: currentIndex + 1,
@@ -20,5 +22,12 @@ export const createLoopContext = (
     first: currentIndex === 0,
     last: currentIndex === totalLength - 1,
     length: totalLength,
+    parent,
   };
+};
+
+export const isLoopContext = (val: unknown): val is LoopContext => {
+  return (
+    typeof val === "object" && val !== null && "index" in val && "length" in val
+  );
 };

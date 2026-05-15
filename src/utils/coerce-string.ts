@@ -1,5 +1,9 @@
 export const coerceToString = (value: unknown): string => {
-  if (value === null || value === undefined) {
+  if (value === null) {
+    return "null";
+  }
+
+  if (value === undefined) {
     return "";
   }
 

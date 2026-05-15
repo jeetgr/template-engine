@@ -3,8 +3,8 @@ import { describe, expect, test } from "vitest";
 import { coerceToString } from "../../src/utils/coerce-string";
 
 describe("utils: coerceToString", () => {
-  test("coerces null and undefined to empty string", () => {
-    expect(coerceToString(null)).toBe("");
+  test("coerces null to 'null' and undefined to empty string", () => {
+    expect(coerceToString(null)).toBe("null");
     expect(coerceToString(undefined)).toBe("");
   });
 

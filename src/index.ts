@@ -1,6 +1,7 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 
+import { IncludeError } from "./errors";
 import { evaluate } from "./evaluator";
 import type { EvalOptions } from "./evaluator/types";
 import type { FilterFn, FilterRegistry } from "./filters/types";
@@ -50,7 +51,12 @@ export const createTemplateEngine = (options: TemplateEngineOptions = {}) => {
 
     let ast = astCache.get(fullPath);
     if (!ast) {
-      const source = await fs.readFile(fullPath, "utf-8");
+      let source: string;
+      try {
+        source = await fs.readFile(fullPath, "utf-8");
+      } catch {
+        throw new IncludeError(`Failed to include '${filePath}'`, 0, 0);
+      }
       const tokens = tokenize(source, { trimBlocks: options.trimBlocks });
       ast = parse(tokens);
       astCache.set(fullPath, ast);

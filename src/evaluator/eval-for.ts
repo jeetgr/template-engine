@@ -1,6 +1,6 @@
 import type { ASTNode, ForNode } from "../parser/types";
 import { evalExpression } from "./eval-expression";
-import { createLoopContext } from "./loop-context";
+import { createLoopContext, isLoopContext } from "./loop-context";
 import type { EvalContext } from "./types";
 
 export const evalFor = (
@@ -36,7 +36,9 @@ export const evalFor = (
       const [key, value] = item;
 
       // Set loop context
-      ctx.locals["loop"] = createLoopContext(i, items.length);
+      const currentLoop = ctx.locals["loop"];
+      const parentLoop = isLoopContext(currentLoop) ? currentLoop : undefined;
+      ctx.locals["loop"] = createLoopContext(i, items.length, parentLoop);
 
       // Set iteration variables
       if (node.target.type === "Value") {
