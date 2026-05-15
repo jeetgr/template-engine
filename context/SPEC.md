@@ -614,7 +614,7 @@ template-engine/
 | 50   | Whitespace control — dash trimming                                                               | Done   |
 | 51   | `trimBlocks` engine option                                                                       | Done   |
 | 52   | Strict mode wired through evaluator                                                              | Done   |
-| 53   | AST cache in `renderFile`                                                                        |
+| 53   | AST cache in `renderFile`                                                                        | Done   |
 | 54   | Write full evaluator Vitest tests                                                                |
 | 55   | Create `src/index.ts` — `TemplateEngine` public API                                              |
 | 56   | Write integration tests                                                                          |
