@@ -32,7 +32,7 @@ const addCloseToken = (
   const line = state.line;
   const col = state.col;
 
-  for (const _ of value) {
+  for (let i = 0; i < value.length; i += 1) {
     advance(state);
   }
 
