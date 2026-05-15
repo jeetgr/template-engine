@@ -41,8 +41,11 @@ const isOrOperator = (token: Token): boolean => token.type === TOKEN_TYPES.OR;
 const isAndOperator = (token: Token): boolean => token.type === TOKEN_TYPES.AND;
 
 const toLogicalOperator = (value: string, token: Token): LogicalOperator => {
-  if (value === "&&" || value === "||") {
-    return value;
+  if (value === "&&" || value === "and") {
+    return "&&";
+  }
+  if (value === "||" || value === "or") {
+    return "||";
   }
 
   throw new ParseError(

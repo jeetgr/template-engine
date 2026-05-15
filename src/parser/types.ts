@@ -37,7 +37,7 @@ export type LiteralNode = {
   token: Token;
 };
 
-export type UnaryOperator = "!" | "-";
+export type UnaryOperator = "!" | "-" | "not";
 
 export type UnaryOpNode = {
   type: "UnaryOp";
@@ -51,12 +51,25 @@ export type BinaryOperator =
   | "-"
   | "*"
   | "/"
+  | "%"
   | ">"
   | "<"
   | "=="
   | "!="
   | ">="
   | "<=";
+
+export type ArrayLiteralNode = {
+  type: "ArrayLiteral";
+  elements: ExprNode[];
+  token: Token;
+};
+
+export type ObjectLiteralNode = {
+  type: "ObjectLiteral";
+  properties: Array<{ key: string; value: ExprNode }>;
+  token: Token;
+};
 
 export type BinaryOpNode = {
   type: "BinaryOp";
@@ -163,6 +176,8 @@ export type ExprNode =
   | UnaryOpNode
   | BinaryOpNode
   | LogicalOpNode
+  | ArrayLiteralNode
+  | ObjectLiteralNode
   | TernaryNode
   | MemberAccessNode
   | BracketAccessNode

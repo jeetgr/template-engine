@@ -615,7 +615,7 @@ template-engine/
 | 51   | `trimBlocks` engine option                                                                       | Done   |
 | 52   | Strict mode wired through evaluator                                                              | Done   |
 | 53   | AST cache in `renderFile`                                                                        | Done   |
-| 54   | Write full evaluator Vitest tests                                                                |
+| 54   | Write full evaluator Vitest tests                                                                | Done   |
 | 55   | Create `src/index.ts` — `TemplateEngine` public API                                              |
 | 56   | Write integration tests                                                                          |
 

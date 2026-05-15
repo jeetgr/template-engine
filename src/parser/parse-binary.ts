@@ -52,7 +52,9 @@ const isTermOperator = (token: Token): boolean =>
   token.type === TOKEN_TYPES.PLUS || token.type === TOKEN_TYPES.MINUS;
 
 const isFactorOperator = (token: Token): boolean =>
-  token.type === TOKEN_TYPES.STAR || token.type === TOKEN_TYPES.SLASH;
+  token.type === TOKEN_TYPES.STAR ||
+  token.type === TOKEN_TYPES.SLASH ||
+  token.type === TOKEN_TYPES.PERCENT;
 
 const toBinaryOperator = (value: string, token: Token): BinaryOperator => {
   if (
@@ -60,6 +62,7 @@ const toBinaryOperator = (value: string, token: Token): BinaryOperator => {
     value === "-" ||
     value === "*" ||
     value === "/" ||
+    value === "%" ||
     value === ">" ||
     value === "<" ||
     value === "==" ||

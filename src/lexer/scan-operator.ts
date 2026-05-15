@@ -29,6 +29,7 @@ const ONE_CHAR_OPERATORS: Readonly<Record<string, Token["type"]>> = {
   "<": TOKEN_TYPES.LT,
   "!": TOKEN_TYPES.BANG,
   "=": TOKEN_TYPES.ASSIGN,
+  "%": TOKEN_TYPES.PERCENT,
 };
 
 export const scanOperator = (state: LexerState): boolean => {

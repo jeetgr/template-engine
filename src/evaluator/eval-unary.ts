@@ -11,6 +11,7 @@ export const evalUnaryOp = (
 
   switch (node.operator) {
     case "!":
+    case "not":
       return !value;
     case "-": {
       if (typeof value !== "number") {

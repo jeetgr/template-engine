@@ -8,7 +8,11 @@ import type { ExprNode, UnaryOperator } from "./types";
 export const parseUnary = (state: ParserState): ExprNode => {
   const token = peek(state);
 
-  if (token.type === TOKEN_TYPES.BANG || token.type === TOKEN_TYPES.MINUS) {
+  if (
+    token.type === TOKEN_TYPES.BANG ||
+    token.type === TOKEN_TYPES.NOT ||
+    token.type === TOKEN_TYPES.MINUS
+  ) {
     consume(state);
 
     return {
@@ -23,7 +27,7 @@ export const parseUnary = (state: ParserState): ExprNode => {
 };
 
 const toUnaryOperator = (value: string, token: Token): UnaryOperator => {
-  if (value === "!" || value === "-") {
+  if (value === "!" || value === "-" || value === "not") {
     return value;
   }
 

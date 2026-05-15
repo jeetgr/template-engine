@@ -34,7 +34,8 @@ export const evalBinaryOp = (
     }
     case "-":
     case "*":
-    case "/": {
+    case "/":
+    case "%": {
       const leftNum = coerceToNumber(left);
       const rightNum = coerceToNumber(right);
 
@@ -46,9 +47,9 @@ export const evalBinaryOp = (
         );
       }
 
-      if (node.operator === "/" && rightNum === 0) {
+      if ((node.operator === "/" || node.operator === "%") && rightNum === 0) {
         throw new RuntimeError(
-          "Division by zero",
+          `${node.operator === "/" ? "Division" : "Modulo"} by zero`,
           node.token.line,
           node.token.col,
         );
@@ -61,6 +62,8 @@ export const evalBinaryOp = (
           return leftNum * rightNum;
         case "/":
           return leftNum / rightNum;
+        case "%":
+          return leftNum % rightNum;
         default:
           return 0; // unreachable
       }

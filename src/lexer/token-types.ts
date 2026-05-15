@@ -60,6 +60,10 @@ export const TOKEN_TYPES = defineEnum([
   "TRUE", // true
   "FALSE", // false
 
+  "PERCENT", // %
+  "LBRACE", // {
+  "RBRACE", // }
+  "NOT", // not
   "EOF", // end of file
 ]);
 

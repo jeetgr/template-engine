@@ -1,7 +1,7 @@
 import { ParseError } from "../errors";
 import { TOKEN_TYPES } from "../lexer/token-types";
 import type { Token } from "../lexer/types";
-import { consume, expect, match, peek } from "./state";
+import { check, consume, expect, match, peek, previous } from "./state";
 import type { ParserState } from "./state";
 import type { ExprNode, LiteralValue } from "./types";
 
@@ -24,6 +24,14 @@ export const parsePrimary = (
     const expression = parseGrouped(state);
     expect(state, TOKEN_TYPES.RPAREN);
     return expression;
+  }
+
+  if (match(state, TOKEN_TYPES.LBRACKET)) {
+    return parseArrayLiteral(state, parseGrouped);
+  }
+
+  if (match(state, TOKEN_TYPES.LBRACE)) {
+    return parseObjectLiteral(state, parseGrouped);
   }
 
   throw new ParseError(
@@ -69,4 +77,54 @@ const parseLiteral = (state: ParserState): ExprNode => {
   }
 
   return { type: "Literal", value, token };
+};
+
+const parseArrayLiteral = (
+  state: ParserState,
+  parseExpr: (state: ParserState) => ExprNode,
+): ExprNode => {
+  const token = previous(state);
+  const elements: ExprNode[] = [];
+
+  if (!check(state, TOKEN_TYPES.RBRACKET)) {
+    do {
+      elements.push(parseExpr(state));
+    } while (match(state, TOKEN_TYPES.COMMA));
+  }
+
+  expect(state, TOKEN_TYPES.RBRACKET);
+
+  return { type: "ArrayLiteral", elements, token };
+};
+
+const parseObjectLiteral = (
+  state: ParserState,
+  parseExpr: (state: ParserState) => ExprNode,
+): ExprNode => {
+  const token = previous(state);
+  const properties: Array<{ key: string; value: ExprNode }> = [];
+
+  if (!check(state, TOKEN_TYPES.RBRACE)) {
+    do {
+      let key: string;
+      if (match(state, TOKEN_TYPES.IDENT) || match(state, TOKEN_TYPES.STRING)) {
+        key = previous(state).value;
+      } else {
+        const t = peek(state);
+        throw new ParseError(
+          `Expected identifier or string as object key, got '${t.type}'`,
+          t.line,
+          t.col,
+        );
+      }
+
+      expect(state, TOKEN_TYPES.COLON);
+      const value = parseExpr(state);
+      properties.push({ key, value });
+    } while (match(state, TOKEN_TYPES.COMMA));
+  }
+
+  expect(state, TOKEN_TYPES.RBRACE);
+
+  return { type: "ObjectLiteral", properties, token };
 };

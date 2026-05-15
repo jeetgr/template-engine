@@ -19,4 +19,7 @@ export const KEYWORDS: Readonly<Record<string, TokenType>> = {
   null: TOKEN_TYPES.NULL,
   true: TOKEN_TYPES.TRUE,
   false: TOKEN_TYPES.FALSE,
+  and: TOKEN_TYPES.AND,
+  or: TOKEN_TYPES.OR,
+  not: TOKEN_TYPES.NOT,
 };
