@@ -5,6 +5,8 @@ export type Token = {
   value: string;
   line: number;
   col: number;
+  trimLeft?: boolean;
+  trimRight?: boolean;
 };
 
 export type LexerMode = "text" | "code";

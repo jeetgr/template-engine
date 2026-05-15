@@ -611,7 +611,7 @@ template-engine/
 | 47   | Create `src/evaluator/loop-context.ts` + `eval-for.ts`                                           | Done   |
 | 48   | Create `src/evaluator/eval-include.ts` — circular detection, error chain                         | Done   |
 | 49   | Create `src/evaluator/eval-raw-block.ts`                                                         | Done   |
-| 50   | Whitespace control — dash trimming                                                               |
+| 50   | Whitespace control — dash trimming                                                               | Done   |
 | 51   | `trimBlocks` engine option                                                                       |
 | 52   | Strict mode wired through evaluator                                                              |
 | 53   | AST cache in `renderFile`                                                                        |

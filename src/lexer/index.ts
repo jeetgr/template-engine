@@ -51,5 +51,28 @@ export const tokenize = (input: string): Token[] => {
 
   addToken(state, TOKEN_TYPES.EOF, "");
 
-  return state.tokens;
+  // Post-process for dash trimming
+  const tokens = state.tokens;
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (!token) continue;
+
+    // trimLeft: trim whitespace to the left of this tag
+    if (token.trimLeft && i > 0) {
+      const prev = tokens[i - 1];
+      if (prev && prev.type === TOKEN_TYPES.TEXT) {
+        prev.value = prev.value.trimEnd();
+      }
+    }
+
+    // trimRight: trim whitespace to the right of this tag
+    if (token.trimRight && i < tokens.length - 1) {
+      const next = tokens[i + 1];
+      if (next && next.type === TOKEN_TYPES.TEXT) {
+        next.value = next.value.trimStart();
+      }
+    }
+  }
+
+  return tokens;
 };
