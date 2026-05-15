@@ -594,7 +594,7 @@ template-engine/
 | 30   | Create `src/parser/parse-raw-block.ts` — `parseRawBlock()`                                       | Done   |
 | 31   | Write parser Vitest tests                                                                        | Done   |
 | 32   | Create `src/errors/` — all error files + `index.ts`                                              | Done   |
-| 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               |
+| 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               | Done   |
 | 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         |
 | 35   | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions`                                   |
 | 36   | Create `src/evaluator/index.ts` — `evaluate()` dispatcher with exhaustive `never`                |
