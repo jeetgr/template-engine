@@ -605,7 +605,7 @@ template-engine/
 | 41   | Create `src/evaluator/eval-expression.ts`                                                        | Done   |
 | 42   | Create `src/filters/types.ts`, `filters/index.ts` — registry + `applyFilter()`                   | Done   |
 | 43   | Create all built-in filter files in `src/filters/`                                               | Done   |
-| 44   | Create `src/evaluator/eval-filter.ts`                                                            |
+| 44   | Create `src/evaluator/eval-filter.ts`                                                            | Done   |
 | 45   | Create `src/evaluator/eval-if.ts`                                                                |
 | 46   | Create `src/evaluator/eval-set.ts`                                                               |
 | 47   | Create `src/evaluator/loop-context.ts` + `eval-for.ts`                                           |

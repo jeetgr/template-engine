@@ -1,6 +1,7 @@
 import { RuntimeError } from "../errors";
 import type { ExprNode } from "../parser/types";
 import { evalBinaryOp } from "./eval-binary";
+import { evalFilter } from "./eval-filter";
 import { evalIdentifier } from "./eval-identifier";
 import { evalLiteral } from "./eval-literal";
 import { evalLogicalOp } from "./eval-logical";
@@ -28,8 +29,7 @@ export const evalExpression = (node: ExprNode, ctx: EvalContext): unknown => {
     case "BracketAccess":
       return evalBracketAccess(node, ctx, evalExpression);
     case "Filter":
-      // TODO: Implement in Step 44
-      return undefined;
+      return evalFilter(node, ctx, evalExpression);
     default: {
       const exhaustiveCheck: never = node;
       throw new RuntimeError(
