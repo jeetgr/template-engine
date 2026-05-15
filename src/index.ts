@@ -16,9 +16,20 @@ export type TemplateEngineOptions = {
   globals?: Record<string, unknown>;
 };
 
+export type TemplateEngine = {
+  render: (source: string, data?: Record<string, unknown>) => string;
+  renderFile: (
+    filePath: string,
+    data?: Record<string, unknown>,
+  ) => Promise<string>;
+  registerFilter: (name: string, fn: FilterFn) => void;
+};
+
 const astCache = new Map<string, TemplateNode>();
 
-export const createTemplateEngine = (options: TemplateEngineOptions = {}) => {
+export const createTemplateEngine = (
+  options: TemplateEngineOptions = {},
+): TemplateEngine => {
   const customFilters: FilterRegistry = {};
 
   const render = (

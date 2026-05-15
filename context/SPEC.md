@@ -616,7 +616,7 @@ template-engine/
 | 52   | Strict mode wired through evaluator                                                              | Done   |
 | 53   | AST cache in `renderFile`                                                                        | Done   |
 | 54   | Write full evaluator Vitest tests                                                                | Done   |
-| 55   | Create `src/index.ts` — `TemplateEngine` public API                                              |
+| 55   | Create `src/index.ts` — `TemplateEngine` public API                                              | Done   |
 | 56   | Write integration tests                                                                          |
 
 ---
