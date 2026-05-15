@@ -575,7 +575,7 @@ template-engine/
 | 11   | Create `src/lexer/scan-string.ts` — `scanString()` single + double quote                         | Done   |
 | 12   | Create `src/lexer/scan-operator.ts` — `scanOperator()` single + double char                      | Done   |
 | 13   | Wire all scanners into `tokenize()` loop, write lexer Vitest tests                               | Done   |
-| 14   | Create `src/parser/types.ts` — all AST node types + `ASTNode` union                              |
+| 14   | Create `src/parser/types.ts` — all AST node types + `ASTNode` union                              | Done   |
 | 15   | Create `src/parser/state.ts` — `ParserState`, `peek()`, `consume()`, `expect()`, `isAtEnd()`     |
 | 16   | Create `src/parser/index.ts` — `parse()` entry                                                   |
 | 17   | Create `src/parser/parse-template.ts` — `parseTemplate()` root                                   |

@@ -1,0 +1,180 @@
+import type { Token } from "../lexer/types";
+
+export type TemplateNode = {
+  type: "Template";
+  children: ASTNode[];
+};
+
+export type TextNode = {
+  type: "Text";
+  value: string;
+  token: Token;
+};
+
+export type ExpressionNode = {
+  type: "Expression";
+  expression: ExprNode;
+  token: Token;
+};
+
+export type RawExpressionNode = {
+  type: "RawExpression";
+  expression: ExprNode;
+  token: Token;
+};
+
+export type IdentifierNode = {
+  type: "Identifier";
+  name: string;
+  token: Token;
+};
+
+export type LiteralValue = string | number | boolean | null;
+
+export type LiteralNode = {
+  type: "Literal";
+  value: LiteralValue;
+  token: Token;
+};
+
+export type UnaryOperator = "!" | "-";
+
+export type UnaryOpNode = {
+  type: "UnaryOp";
+  operator: UnaryOperator;
+  argument: ExprNode;
+  token: Token;
+};
+
+export type BinaryOperator =
+  | "+"
+  | "-"
+  | "*"
+  | "/"
+  | ">"
+  | "<"
+  | "=="
+  | "!="
+  | ">="
+  | "<=";
+
+export type BinaryOpNode = {
+  type: "BinaryOp";
+  operator: BinaryOperator;
+  left: ExprNode;
+  right: ExprNode;
+  token: Token;
+};
+
+export type LogicalOperator = "&&" | "||";
+
+export type LogicalOpNode = {
+  type: "LogicalOp";
+  operator: LogicalOperator;
+  left: ExprNode;
+  right: ExprNode;
+  token: Token;
+};
+
+export type TernaryNode = {
+  type: "Ternary";
+  condition: ExprNode;
+  thenBranch: ExprNode;
+  elseBranch: ExprNode;
+  token: Token;
+};
+
+export type MemberAccessNode = {
+  type: "MemberAccess";
+  object: ExprNode;
+  property: string;
+  token: Token;
+};
+
+export type BracketAccessNode = {
+  type: "BracketAccess";
+  object: ExprNode;
+  property: ExprNode;
+  token: Token;
+};
+
+export type FilterNode = {
+  type: "Filter";
+  expression: ExprNode;
+  name: string;
+  args: ExprNode[];
+  token: Token;
+};
+
+export type IfBranch = {
+  condition: ExprNode;
+  children: ASTNode[];
+};
+
+export type IfNode = {
+  type: "If";
+  branches: IfBranch[];
+  elseChildren: ASTNode[];
+  token: Token;
+};
+
+export type ForTarget =
+  | {
+      type: "Value";
+      valueName: string;
+    }
+  | {
+      type: "KeyValue";
+      keyName: string;
+      valueName: string;
+    };
+
+export type ForNode = {
+  type: "For";
+  target: ForTarget;
+  iterable: ExprNode;
+  children: ASTNode[];
+  elseChildren: ASTNode[];
+  token: Token;
+};
+
+export type SetNode = {
+  type: "Set";
+  name: string;
+  value: ExprNode;
+  token: Token;
+};
+
+export type IncludeNode = {
+  type: "Include";
+  path: ExprNode;
+  token: Token;
+};
+
+export type RawBlockNode = {
+  type: "RawBlock";
+  value: string;
+  token: Token;
+};
+
+export type ExprNode =
+  | IdentifierNode
+  | LiteralNode
+  | UnaryOpNode
+  | BinaryOpNode
+  | LogicalOpNode
+  | TernaryNode
+  | MemberAccessNode
+  | BracketAccessNode
+  | FilterNode;
+
+export type ASTNode =
+  | TemplateNode
+  | TextNode
+  | ExpressionNode
+  | RawExpressionNode
+  | IfNode
+  | ForNode
+  | SetNode
+  | IncludeNode
+  | RawBlockNode;
