@@ -569,9 +569,9 @@ template-engine/
 | 5    | Create `src/lexer/scan-text.ts` — `scanText()`                                                   | Done   |
 | 6    | Create `src/lexer/scan-open-delimiter.ts` — `scanOpenDelimiter()`                                | Done   |
 | 7    | Create `src/lexer/scan-close-delimiter.ts` — `scanCloseDelimiter()`                              | Done   |
-| 8    | Create `src/lexer/keywords.ts` — keyword map                                                     |
-| 9    | Create `src/lexer/scan-ident.ts` — `scanIdent()` with keyword detection                          |
-| 10   | Create `src/lexer/scan-number.ts` — `scanNumber()`                                               |
+| 8    | Create `src/lexer/keywords.ts` — keyword map                                                     | Done   |
+| 9    | Create `src/lexer/scan-ident.ts` — `scanIdent()` with keyword detection                          | Done   |
+| 10   | Create `src/lexer/scan-number.ts` — `scanNumber()`                                               | Done   |
 | 11   | Create `src/lexer/scan-string.ts` — `scanString()` single + double quote                         |
 | 12   | Create `src/lexer/scan-operator.ts` — `scanOperator()` single + double char                      |
 | 13   | Wire all scanners into `tokenize()` loop, write lexer Vitest tests                               |
