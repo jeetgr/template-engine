@@ -1,5 +1,8 @@
 import { RuntimeError } from "../errors";
 import type { ASTNode } from "../parser/types";
+import { coerceToString } from "../utils/coerce-string";
+import { escapeHtml } from "../utils/escape-html";
+import { evalExpression } from "./eval-expression";
 import { evalText } from "./eval-text";
 import type { EvalContext } from "./types";
 
@@ -12,12 +15,12 @@ export const evaluate = (node: ASTNode, ctx: EvalContext): string => {
       return evalText(node);
     }
     case "Expression": {
-      // TODO: Implement in eval-expression.ts
-      return "";
+      const result = evalExpression(node.expression, ctx);
+      return escapeHtml(coerceToString(result));
     }
     case "RawExpression": {
-      // TODO: Implement in eval-expression.ts
-      return "";
+      const result = evalExpression(node.expression, ctx);
+      return coerceToString(result);
     }
     case "If": {
       // TODO: Implement in eval-if.ts
