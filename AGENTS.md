@@ -8,12 +8,12 @@
 
 ## Context Files
 
-| File | What it contains |
-|------|-----------------|
-| `context/SPEC.md` | Master spec — architecture, all decisions, 56-step build order, code quality rules |
-| `context/SYNTAX.md` | All valid template syntax with examples |
-| `context/ERRORS.md` | Every error type, message format, implementation |
-| `context/FILTERS.md` | All built-in filters, signatures, edge cases |
+| File                 | What it contains                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `context/SPEC.md`    | Master spec — architecture, all decisions, 56-step build order, code quality rules |
+| `context/SYNTAX.md`  | All valid template syntax with examples                                            |
+| `context/ERRORS.md`  | Every error type, message format, implementation                                   |
+| `context/FILTERS.md` | All built-in filters, signatures, edge cases                                       |
 
 **Rule: if something is specified in a context file, follow it exactly. Never invent behavior not covered there. If genuinely ambiguous, leave a `// TODO:` comment and do not guess.**
 
@@ -22,7 +22,7 @@
 ## Project Identity
 
 - **What it is:** A template engine inspired by Jinja2/Handlebars with better JS/Python ergonomics
-- **Stack:** TypeScript, Bun, Vitest, oxlint, oxfmt
+- **Stack:** TypeScript, Bun (Runtime), pnpm (Package Manager) Vitest, oxlint, oxfmt
 - **Entry point:** `src/index.ts` — `TemplateEngine` class is the public API
 - **Pipeline:** `tokenize()` → `parse()` → `evaluate()` → `string`
 
@@ -33,6 +33,7 @@
 These are hard rules. No exceptions, no "but it works" justifications.
 
 ### 1. No Classes
+
 No `class` keyword anywhere in `src/`. Everything is functions.
 Shared mutable state is passed explicitly as a typed state argument.
 
@@ -49,36 +50,43 @@ const scanText = (state: LexerState): void => { ... };
 ```
 
 ### 2. `type` Only, Never `interface`
+
 ```ts
 // WRONG
-interface Token { type: TokenType; }
+interface Token {
+  type: TokenType;
+}
 
 // CORRECT
-type Token = { type: TokenType; };
+type Token = { type: TokenType };
 ```
 
 ### 3. `defineEnum` for All String Enums
+
 Never write `{ PLUS: 'PLUS' }` manually. Always use `defineEnum` from `src/utils/const-enum.ts`.
 Derive union types via `.$type`.
 
 ```ts
 // WRONG
-const MODES = { TEXT: 'TEXT', CODE: 'CODE' } as const;
-type Mode = typeof MODES[keyof typeof MODES];
+const MODES = { TEXT: "TEXT", CODE: "CODE" } as const;
+type Mode = (typeof MODES)[keyof typeof MODES];
 
 // CORRECT
-const MODES = defineEnum(['TEXT', 'CODE']);
+const MODES = defineEnum(["TEXT", "CODE"]);
 type Mode = typeof MODES.$type;
 ```
 
 ### 4. Exhaustive `never` in Every Switch
+
 Every `switch` on a union type must have a `never` default. Missing cases = compile error.
 
 ```ts
 const evalNode = (node: ASTNode): string => {
   switch (node.type) {
-    case 'TextNode': return evalText(node);
-    case 'ExpressionNode': return evalExpression(node);
+    case "TextNode":
+      return evalText(node);
+    case "ExpressionNode":
+      return evalExpression(node);
     // ... all cases
     default: {
       const _exhaustive: never = node;
@@ -89,19 +97,21 @@ const evalNode = (node: ASTNode): string => {
 ```
 
 ### 5. Typed Errors Only
+
 Never `throw new Error(...)` or `throw 'string'`. Always use the typed error classes from `src/errors/`.
 Always include `line` and `col`. See `context/ERRORS.md` for all error types and message formats.
 
 ```ts
 // WRONG
-throw new Error('unexpected token');
-throw 'unexpected token';
+throw new Error("unexpected token");
+throw "unexpected token";
 
 // CORRECT
-throw new ParseError('Unexpected token', token.line, token.col);
+throw new ParseError("Unexpected token", token.line, token.col);
 ```
 
 ### 6. No `as` Casting
+
 Never use `as SomeType` to cast. Use type guard functions instead.
 
 ```ts
@@ -110,14 +120,16 @@ const node = astNode as BinaryOpNode;
 
 // CORRECT
 const isBinaryOp = (node: ASTNode): node is BinaryOpNode =>
-  node.type === 'BinaryOpNode';
+  node.type === "BinaryOpNode";
 ```
 
 ### 7. One File, One Job
+
 Every file has a single clear responsibility. If a file is doing two things, split it.
 Functions should be ~20 lines max. If longer, extract.
 
 ### 8. File Scope Rule
+
 - File used only within one module → lives inside that module's folder
 - File used by two or more modules → lives in `src/utils/`
 
@@ -133,15 +145,15 @@ src/utils/escape-html.ts        ✓
 
 ## Naming Conventions
 
-| Context | Pattern | Examples |
-|---------|---------|---------|
-| Lexer functions | `scanX()` | `scanText()`, `scanIdent()`, `scanOperator()` |
-| Parser functions | `parseX()` | `parseIf()`, `parseBinaryOp()`, `parseTemplate()` |
-| Evaluator functions | `evalX()` | `evalFor()`, `evalExpression()`, `evalFilter()` |
-| Predicates | `isX()` | `isAlpha()`, `isDigit()`, `isAtEnd()` |
-| State types | `XState` | `LexerState`, `ParserState` |
-| Context types | `XContext` | `EvalContext` |
-| Utility helpers | descriptive verb | `escapeHtml()`, `coerceToString()`, `resolveIdent()` |
+| Context             | Pattern          | Examples                                             |
+| ------------------- | ---------------- | ---------------------------------------------------- |
+| Lexer functions     | `scanX()`        | `scanText()`, `scanIdent()`, `scanOperator()`        |
+| Parser functions    | `parseX()`       | `parseIf()`, `parseBinaryOp()`, `parseTemplate()`    |
+| Evaluator functions | `evalX()`        | `evalFor()`, `evalExpression()`, `evalFilter()`      |
+| Predicates          | `isX()`          | `isAlpha()`, `isDigit()`, `isAtEnd()`                |
+| State types         | `XState`         | `LexerState`, `ParserState`                          |
+| Context types       | `XContext`       | `EvalContext`                                        |
+| Utility helpers     | descriptive verb | `escapeHtml()`, `coerceToString()`, `resolveIdent()` |
 
 ---
 
@@ -256,21 +268,25 @@ template-engine/
 ## Making Changes
 
 ### Before writing any code
+
 1. Read the relevant context file for the area you're touching
 2. Check if the behavior is already specified — if yes, follow it exactly
 3. Confirm the file you're creating/editing matches the structure above
 
 ### When adding a new file
+
 - Name matches the convention for its module (`scanX.ts`, `parseX.ts`, `evalX.ts`)
 - Has a single export that matches the filename
 - If shared across modules → goes in `utils/`, not in any one module
 
 ### When adding a new feature
+
 - It must be in `context/SPEC.md` first — don't implement undecided features
 - Follow the build order in `context/SPEC.md` — don't skip phases
 - Add tests before marking a step complete
 
 ### When fixing a bug
+
 - Write a failing test first that reproduces it
 - Fix the bug
 - Confirm test passes
@@ -282,16 +298,16 @@ template-engine/
 
 ```bash
 # Run tests
-bun test
+pnpm run test
 
 # Run linter
-bunx oxlint
+pnpm run lint
 
 # Run formatter
-bunx oxfmt
+pnpm run format
 
 # Run both before committing or after any edit session
-bunx oxlint && bunx oxfmt
+pnpm run lint && pnpm run format
 ```
 
 All three must pass cleanly before any code is considered done.
@@ -307,17 +323,17 @@ All three must pass cleanly before any code is considered done.
 
 ```ts
 // Lexer tests: check type, value, line, col
-expect(tokens[0]).toEqual({ type: 'OPEN_EXPR', value: '{{', line: 1, col: 1 });
+expect(tokens[0]).toEqual({ type: "OPEN_EXPR", value: "{{", line: 1, col: 1 });
 
 // Parser tests: check AST node types and structure
-expect(ast.children[0].type).toBe('ExpressionNode');
+expect(ast.children[0].type).toBe("ExpressionNode");
 
 // Evaluator tests: check rendered string output
-expect(render('{{ name }}', { name: 'John' })).toBe('John');
+expect(render("{{ name }}", { name: "John" })).toBe("John");
 
 // Error tests: check type and message
-expect(() => tokenize('{{ unclosed')).toThrow(LexerError);
-expect(() => tokenize('{{ unclosed')).toThrow('Unclosed expression tag');
+expect(() => tokenize("{{ unclosed")).toThrow(LexerError);
+expect(() => tokenize("{{ unclosed")).toThrow("Unclosed expression tag");
 ```
 
 ---
@@ -342,23 +358,40 @@ expect(() => tokenize('{{ unclosed')).toThrow('Unclosed expression tag');
 
 ```ts
 // defineEnum usage
-import { defineEnum } from './utils/const-enum';
-const THINGS = defineEnum(['A', 'B', 'C']);
+import { defineEnum } from "./utils/const-enum";
+const THINGS = defineEnum(["A", "B", "C"]);
 type Thing = typeof THINGS.$type; // 'A' | 'B' | 'C'
 
 // State passing pattern
-type LexerState = { source: string; pos: number; line: number; col: number; tokens: Token[]; mode: LexerMode };
-const createLexerState = (source: string): LexerState => ({ source, pos: 0, line: 1, col: 1, tokens: [], mode: 'text' });
-const scanText = (state: LexerState): void => { /* mutates state */ };
+type LexerState = {
+  source: string;
+  pos: number;
+  line: number;
+  col: number;
+  tokens: Token[];
+  mode: LexerMode;
+};
+const createLexerState = (source: string): LexerState => ({
+  source,
+  pos: 0,
+  line: 1,
+  col: 1,
+  tokens: [],
+  mode: "text",
+});
+const scanText = (state: LexerState): void => {
+  /* mutates state */
+};
 
 // Type guard pattern
 const isIdentifierNode = (node: ASTNode): node is IdentifierNode =>
-  node.type === 'IdentifierNode';
+  node.type === "IdentifierNode";
 
 // Exhaustive switch pattern
 const evaluate = (node: ASTNode): string => {
   switch (node.type) {
-    case 'TextNode': return evalText(node);
+    case "TextNode":
+      return evalText(node);
     default: {
       const _: never = node;
       throw new RuntimeError(`Unhandled node type`, 0, 0);

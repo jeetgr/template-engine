@@ -6,9 +6,9 @@ Quick reference for all valid template syntax.
 
 ## Output Tags
 
-| Syntax | Description |
-|--------|-------------|
-| `{{ expr }}` | HTML-escaped output |
+| Syntax         | Description            |
+| -------------- | ---------------------- |
+| `{{ expr }}`   | HTML-escaped output    |
 | `{{{ expr }}}` | Raw (unescaped) output |
 
 ---
@@ -16,6 +16,7 @@ Quick reference for all valid template syntax.
 ## Expressions
 
 ### Literals
+
 ```
 {{ "hello" }}         string (double quote)
 {{ 'hello' }}         string (single quote)
@@ -28,6 +29,7 @@ Quick reference for all valid template syntax.
 ```
 
 ### Variables
+
 ```
 {{ name }}            simple lookup
 {{ user.name }}       dot access
@@ -36,6 +38,7 @@ Quick reference for all valid template syntax.
 ```
 
 ### Arithmetic
+
 ```
 {{ count + 1 }}
 {{ count - 1 }}
@@ -47,6 +50,7 @@ Quick reference for all valid template syntax.
 ```
 
 ### Comparisons (binary only, no chaining)
+
 ```
 {{ a == b }}
 {{ a != b }}
@@ -57,6 +61,7 @@ Quick reference for all valid template syntax.
 ```
 
 ### Logical
+
 ```
 {{ a && b }}
 {{ a || b }}
@@ -64,12 +69,14 @@ Quick reference for all valid template syntax.
 ```
 
 ### Ternary
+
 ```
 {{ count > 0 ? 'yes' : 'no' }}
 {{ name ? name : 'Anonymous' }}
 ```
 
 ### Filters
+
 ```
 {{ name | upper }}
 {{ name | upper | trim }}             left-to-right chaining
@@ -84,6 +91,7 @@ Quick reference for all valid template syntax.
 ## Block Tags
 
 ### If
+
 ```
 {% if count > 0 %}
   You have messages.
@@ -95,13 +103,16 @@ Quick reference for all valid template syntax.
 ```
 
 ### Set
+
 ```
 {% set greeting = 'Hello ' + name %}
 {{ greeting }}
 ```
+
 Scoped to current block — does not leak out.
 
 ### For — Array
+
 ```
 {% for item in items %}
   {{ item }}
@@ -115,6 +126,7 @@ Scoped to current block — does not leak out.
 ```
 
 ### For — Object
+
 ```
 {% for key, value in obj %}
   {{ key }}: {{ value }}
@@ -122,6 +134,7 @@ Scoped to current block — does not leak out.
 ```
 
 ### Loop Variables
+
 ```
 {% for item in items %}
   {{ loop.index }}    0-based
@@ -133,6 +146,7 @@ Scoped to current block — does not leak out.
 ```
 
 ### Nested Loops
+
 ```
 {% for row in rows %}
   {% for cell in row %}
@@ -140,19 +154,23 @@ Scoped to current block — does not leak out.
   {% endfor %}
 {% endfor %}
 ```
+
 Inner `loop` shadows outer. Access outer via `loop.parent`.
 
 ### Include
+
 ```
 {% include 'header.html' %}
 {% include 'partials/nav.html' %}
 {% include templateName %}        dynamic — resolved at runtime
 ```
+
 - Path relative to `baseDir`
 - Inherits full parent context
 - Max depth: 50
 
 ### Raw Block
+
 ```
 {%- raw -%}
   {{ this will not be parsed }}
@@ -166,18 +184,20 @@ Inner `loop` shadows outer. Access outer via `loop.parent`.
 
 Add `-` to trim surrounding whitespace (spaces + newlines).
 
-| Syntax | Effect |
-|--------|--------|
-| `{%- tag %}` | Trim whitespace BEFORE tag |
-| `{% tag -%}` | Trim whitespace AFTER tag |
-| `{%- tag -%}` | Trim both sides |
+| Syntax        | Effect                            |
+| ------------- | --------------------------------- |
+| `{%- tag %}`  | Trim whitespace BEFORE tag        |
+| `{% tag -%}`  | Trim whitespace AFTER tag         |
+| `{%- tag -%}` | Trim both sides                   |
 | `{{- expr }}` | Trim whitespace before expression |
-| `{{ expr -}}` | Trim whitespace after expression |
+| `{{ expr -}}` | Trim whitespace after expression  |
 
 ### `trimBlocks` Engine Option
+
 ```ts
 const engine = new TemplateEngine({ trimBlocks: true });
 ```
+
 Trims the newline after every block tag globally — no dashes needed.
 
 ---
@@ -187,31 +207,27 @@ Trims the newline after every block tag globally — no dashes needed.
 ```html
 <!DOCTYPE html>
 <html>
-<head>
-  <title>{{ title }}</title>
-</head>
-<body>
+  <head>
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    {% include 'header.html' %}
 
-{% include 'header.html' %}
+    <h1>Hello {{ user.name }}!</h1>
 
-<h1>Hello {{ user.name }}!</h1>
+    {% set count = messages | length %} {% if count > 0 %}
+    <ul>
+      {% for msg in messages %}
+      <li class="{{ loop.first ? 'first' : '' }}">
+        {{ loop.count }}. {{ msg.text | upper | truncate(80) }}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No messages.</p>
+    {% endif %}
 
-{% set count = messages | length %}
-
-{% if count > 0 %}
-  <ul>
-  {% for msg in messages %}
-    <li class="{{ loop.first ? 'first' : '' }}">
-      {{ loop.count }}. {{ msg.text | upper | truncate(80) }}
-    </li>
-  {% endfor %}
-  </ul>
-{% else %}
-  <p>No messages.</p>
-{% endif %}
-
-<footer>{{ 'Page ' + pageNum }}</footer>
-
-</body>
+    <footer>{{ 'Page ' + pageNum }}</footer>
+  </body>
 </html>
 ```

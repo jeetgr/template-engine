@@ -33,49 +33,62 @@ type FilterRegistry = Record<string, FilterFn>;
 ## Built-in Filters
 
 ### `upper`
+
 ```
 {{ 'hello' | upper }}        → 'HELLO'
 ```
 
 ### `lower`
+
 ```
 {{ 'HELLO' | lower }}        → 'hello'
 ```
 
 ### `trim`
+
 ```
 {{ '  hello  ' | trim }}     → 'hello'
 ```
 
 ### `length`
+
 Returns length of string or array as string.
+
 ```
 {{ 'hello' | length }}       → '5'
 {{ items | length }}         → '3'
 ```
 
 ### `reverse`
+
 Reverses string or array (array joined back to string).
+
 ```
 {{ 'hello' | reverse }}      → 'olleh'
 ```
 
 ### `default(fallback)`
+
 Returns fallback if value is `null`, `undefined`, or `''`.
+
 ```
 {{ name | default('Anonymous') }}
 {{ count | default(0) }}
 ```
 
 ### `escape`
+
 HTML-escapes the value. Useful inside `{{{ }}}` for selective escaping.
 Escapes: `& < > " '`
+
 ```
 {{{ content | escape }}}
 ```
 
 ### `join(separator?)`
+
 Joins an array with separator. String values returned unchanged.
+
 ```
 {{ items | join(', ') }}     → 'a, b, c'
 {{ items | join(' | ') }}    → 'a | b | c'
@@ -83,21 +96,27 @@ Joins an array with separator. String values returned unchanged.
 ```
 
 ### `split(separator)`
+
 Splits string into array, renders joined by comma.
+
 ```
 {{ 'a,b,c' | split(',') }}   → 'a,b,c'
 {{ csv | split(',') | length }}
 ```
 
 ### `replace(from, to)`
+
 Replaces all occurrences.
+
 ```
 {{ 'hello world' | replace('world', 'there') }}   → 'hello there'
 {{ name | replace(' ', '_') }}
 ```
 
 ### `slice(start, end?)`
+
 Same semantics as JS `.slice()`.
+
 ```
 {{ 'hello' | slice(0, 3) }}  → 'hel'
 {{ 'hello' | slice(2) }}     → 'llo'
@@ -105,7 +124,9 @@ Same semantics as JS `.slice()`.
 ```
 
 ### `truncate(length, suffix?)`
+
 Truncates to `length` chars. Default suffix: `'...'`.
+
 ```
 {{ longText | truncate(20) }}          → 'first 20 chars...'
 {{ longText | truncate(20, ' →') }}    → 'first 20 chars →'
@@ -118,11 +139,9 @@ Truncates to `length` chars. Default suffix: `'...'`.
 ```ts
 const engine = new TemplateEngine({
   filters: {
-    shout: (value) => String(value) + '!!!',
-    currency: (value, symbol = '$') =>
-      `${symbol}${Number(value).toFixed(2)}`,
-    repeat: (value, times) =>
-      String(value).repeat(Number(times)),
+    shout: (value) => String(value) + "!!!",
+    currency: (value, symbol = "$") => `${symbol}${Number(value).toFixed(2)}`,
+    repeat: (value, times) => String(value).repeat(Number(times)),
   },
 });
 ```
@@ -149,9 +168,9 @@ const engine = new TemplateEngine({
 
 ## Edge Cases
 
-| Situation | Result |
-|-----------|--------|
-| `{{ name \| nonexistent }}` | `RuntimeError: Unknown filter 'nonexistent'` |
-| `{{ null \| upper }}` | coerces to `''`, returns `''` |
-| `{{ 42 \| upper }}` | coerces to `'42'`, returns `'42'` |
-| Missing arg | filter receives `undefined` — handle defensively in filter fn |
+| Situation                   | Result                                                        |
+| --------------------------- | ------------------------------------------------------------- |
+| `{{ name \| nonexistent }}` | `RuntimeError: Unknown filter 'nonexistent'`                  |
+| `{{ null \| upper }}`       | coerces to `''`, returns `''`                                 |
+| `{{ 42 \| upper }}`         | coerces to `'42'`, returns `'42'`                             |
+| Missing arg                 | filter receives `undefined` — handle defensively in filter fn |

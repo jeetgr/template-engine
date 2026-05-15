@@ -21,11 +21,13 @@ Error
 ## Message Formats
 
 **Standard:**
+
 ```
 ErrorType: message at line N:col
 ```
 
 **In included file:**
+
 ```
 ErrorType: message in header.html:3 (included from page.html:12)
 ```
@@ -36,13 +38,13 @@ ErrorType: message in header.html:3 (included from page.html:12)
 
 Thrown during tokenization (`src/errors/lexer-error.ts`).
 
-| Situation | Message |
-|-----------|---------|
-| Unclosed `{{` | `Unclosed expression tag at line 1:8` |
-| Unclosed `{{{` | `Unclosed raw expression tag at line 1:8` |
-| Unclosed `{%` | `Unclosed block tag at line 1:8` |
-| Unterminated string | `Unterminated string at line 3:10` |
-| Unknown character in code mode | `Unexpected character '@' at line 2:5` |
+| Situation                      | Message                                   |
+| ------------------------------ | ----------------------------------------- |
+| Unclosed `{{`                  | `Unclosed expression tag at line 1:8`     |
+| Unclosed `{{{`                 | `Unclosed raw expression tag at line 1:8` |
+| Unclosed `{%`                  | `Unclosed block tag at line 1:8`          |
+| Unterminated string            | `Unterminated string at line 3:10`        |
+| Unknown character in code mode | `Unexpected character '@' at line 2:5`    |
 
 ---
 
@@ -50,14 +52,14 @@ Thrown during tokenization (`src/errors/lexer-error.ts`).
 
 Thrown during AST construction (`src/errors/parse-error.ts`).
 
-| Situation | Message |
-|-----------|---------|
-| Unexpected token | `Unexpected token 'PLUS', expected 'IDENT' at line 1:5` |
-| Missing `{% endif %}` | `Expected 'endif' but reached end of template at line 10:1` |
+| Situation              | Message                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| Unexpected token       | `Unexpected token 'PLUS', expected 'IDENT' at line 1:5`     |
+| Missing `{% endif %}`  | `Expected 'endif' but reached end of template at line 10:1` |
 | Missing `{% endfor %}` | `Expected 'endfor' but reached end of template at line 8:1` |
-| Bad ternary | `Expected ':' in ternary expression at line 1:12` |
-| Bad filter args | `Expected ')' after filter arguments at line 1:20` |
-| Bad bracket access | `Expected ']' after bracket access at line 1:15` |
+| Bad ternary            | `Expected ':' in ternary expression at line 1:12`           |
+| Bad filter args        | `Expected ')' after filter arguments at line 1:20`          |
+| Bad bracket access     | `Expected ']' after bracket access at line 1:15`            |
 
 ---
 
@@ -65,13 +67,13 @@ Thrown during AST construction (`src/errors/parse-error.ts`).
 
 Thrown during evaluation (`src/errors/runtime-error.ts`).
 
-| Situation | Message |
-|-----------|---------|
-| Division by zero | `Division by zero at line 2:10` |
+| Situation                | Message                                                 |
+| ------------------------ | ------------------------------------------------------- |
+| Division by zero         | `Division by zero at line 2:10`                         |
 | Non-coercible arithmetic | `Cannot apply '+' to 'string' and 'number' at line 1:8` |
-| Unknown filter | `Unknown filter 'nonexistent' at line 1:15` |
-| Non-iterable in for | `Cannot iterate over 'number' at line 5:3` |
-| Null mid-chain | `Cannot access property 'name' of null at line 3:7` |
+| Unknown filter           | `Unknown filter 'nonexistent' at line 1:15`             |
+| Non-iterable in for      | `Cannot iterate over 'number' at line 5:3`              |
+| Null mid-chain           | `Cannot access property 'name' of null at line 3:7`     |
 
 ---
 
@@ -79,9 +81,9 @@ Thrown during evaluation (`src/errors/runtime-error.ts`).
 
 Extends `RuntimeError`. Only thrown when `strict: true` (`src/errors/undefined-variable-error.ts`).
 
-| Situation | Message |
-|-----------|---------|
-| Variable not in context | `'userName' is not defined at line 1:3` |
+| Situation                | Message                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| Variable not in context  | `'userName' is not defined at line 1:3`                    |
 | Null mid-chain in strict | `'user.address' is null, cannot access 'city' at line 4:5` |
 
 ---
@@ -90,9 +92,9 @@ Extends `RuntimeError`. Only thrown when `strict: true` (`src/errors/undefined-v
 
 Extends `RuntimeError` (`src/errors/include-error.ts`).
 
-| Situation | Message |
-|-----------|---------|
-| File not found | `Include file 'header.html' not found at line 3:1` |
+| Situation       | Message                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| File not found  | `Include file 'header.html' not found at line 3:1`                      |
 | File unreadable | `Cannot read include file 'header.html': permission denied at line 3:1` |
 
 ---
@@ -101,10 +103,10 @@ Extends `RuntimeError` (`src/errors/include-error.ts`).
 
 Extends `IncludeError` (`src/errors/circular-include-error.ts`).
 
-| Situation | Message |
-|-----------|---------|
-| Circular chain | `Circular include detected: a.html → b.html → a.html at line 2:1` |
-| Max depth exceeded | `Max include depth (50) exceeded at line 4:1` |
+| Situation          | Message                                                           |
+| ------------------ | ----------------------------------------------------------------- |
+| Circular chain     | `Circular include detected: a.html → b.html → a.html at line 2:1` |
+| Max depth exceeded | `Max include depth (50) exceeded at line 4:1`                     |
 
 ---
 
@@ -115,7 +117,7 @@ Extends `IncludeError` (`src/errors/circular-include-error.ts`).
 export class LexerError extends Error {
   constructor(message: string, line: number, col: number) {
     super(`LexerError: ${message} at line ${line}:${col}`);
-    this.name = 'LexerError';
+    this.name = "LexerError";
   }
 }
 
@@ -123,7 +125,7 @@ export class LexerError extends Error {
 export class ParseError extends Error {
   constructor(message: string, line: number, col: number) {
     super(`ParseError: ${message} at line ${line}:${col}`);
-    this.name = 'ParseError';
+    this.name = "ParseError";
   }
 }
 
@@ -140,7 +142,7 @@ export class RuntimeError extends Error {
       ? `in ${file}:${line} (included from ${includedFrom})`
       : `at line ${line}:${col}`;
     super(`RuntimeError: ${message} ${location}`);
-    this.name = 'RuntimeError';
+    this.name = "RuntimeError";
   }
 }
 
@@ -148,7 +150,7 @@ export class RuntimeError extends Error {
 export class UndefinedVariableError extends RuntimeError {
   constructor(name: string, line: number, col: number) {
     super(`'${name}' is not defined`, line, col);
-    this.name = 'UndefinedVariableError';
+    this.name = "UndefinedVariableError";
   }
 }
 
@@ -156,25 +158,25 @@ export class UndefinedVariableError extends RuntimeError {
 export class IncludeError extends RuntimeError {
   constructor(message: string, line: number, col: number) {
     super(message, line, col);
-    this.name = 'IncludeError';
+    this.name = "IncludeError";
   }
 }
 
 // src/errors/circular-include-error.ts
 export class CircularIncludeError extends IncludeError {
   constructor(chain: string[], line: number, col: number) {
-    super(`Circular include detected: ${chain.join(' → ')}`, line, col);
-    this.name = 'CircularIncludeError';
+    super(`Circular include detected: ${chain.join(" → ")}`, line, col);
+    this.name = "CircularIncludeError";
   }
 }
 
 // src/errors/index.ts
-export { LexerError } from './lexer-error';
-export { ParseError } from './parse-error';
-export { RuntimeError } from './runtime-error';
-export { UndefinedVariableError } from './undefined-variable-error';
-export { IncludeError } from './include-error';
-export { CircularIncludeError } from './circular-include-error';
+export { LexerError } from "./lexer-error";
+export { ParseError } from "./parse-error";
+export { RuntimeError } from "./runtime-error";
+export { UndefinedVariableError } from "./undefined-variable-error";
+export { IncludeError } from "./include-error";
+export { CircularIncludeError } from "./circular-include-error";
 ```
 
 ---
@@ -182,17 +184,17 @@ export { CircularIncludeError } from './circular-include-error';
 ## Testing Errors
 
 ```ts
-import { expect } from 'vitest';
-import { LexerError, ParseError, RuntimeError } from '../src/errors';
+import { expect } from "vitest";
+import { LexerError, ParseError, RuntimeError } from "../src/errors";
 
 // Check type only
-expect(() => tokenize('{{ unclosed')).toThrow(LexerError);
+expect(() => tokenize("{{ unclosed")).toThrow(LexerError);
 
 // Check message contains string
-expect(() => tokenize('{{ unclosed')).toThrow('Unclosed expression tag');
+expect(() => tokenize("{{ unclosed")).toThrow("Unclosed expression tag");
 
 // Check exact message
-expect(() => tokenize('{{ unclosed')).toThrow(
-  'LexerError: Unclosed expression tag at line 1:11'
+expect(() => tokenize("{{ unclosed")).toThrow(
+  "LexerError: Unclosed expression tag at line 1:11",
 );
 ```

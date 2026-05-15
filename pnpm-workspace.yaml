@@ -1,0 +1,2 @@
+catalog:
+  typescript: "npm:@typescript/native-preview@^7.0.0-dev.20260512.1"

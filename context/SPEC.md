@@ -32,7 +32,7 @@
 ## Project
 
 **Name:** Template Engine
-**Stack:** TypeScript, Bun, Vitest, oxlint, oxfmt
+**Stack:** TypeScript, Bun (Runtime), pnpm (Package Manager) Vitest, oxlint, oxfmt
 **Style:** Inspired by Jinja2/Handlebars but with better JS/Python ergonomics and none of their pitfalls
 
 ---
@@ -40,6 +40,7 @@
 ## Feature Decisions (final)
 
 ### Expressions `{{ }}`
+
 - Variable lookup: `{{ name }}`
 - Dot access: `{{ user.name }}` — no depth limit
 - Bracket access: `{{ user['name'] }}`
@@ -56,6 +57,7 @@
 - Raw output: `{{{ name }}}` — called "raw output" in errors/docs
 
 ### Block Tags `{% %}`
+
 - `{% if expr %}` / `{% elif expr %}` / `{% else %}` / `{% endif %}`
 - `{% for item in list %}` / `{% endfor %}` — arrays
 - `{% for key, value in obj %}` / `{% endfor %}` — objects
@@ -66,11 +68,13 @@
 - No `break`/`continue` in v1
 
 ### Whitespace Control
+
 - `{%-` trims ALL whitespace (spaces + newlines) before the tag
 - `-%}` trims ALL whitespace after the tag
 - Engine option `trimBlocks: true` — trims newline after every block tag globally
 
 ### Filters
+
 - Syntax: `{{ name | upper }}` — left-to-right chaining
 - With args: `{{ name | truncate(10) }}`
 - Non-string values coerced to string silently before filter runs
@@ -80,6 +84,7 @@
 - Custom filters override built-ins if names clash
 
 ### Loop Variables (`loop.*`)
+
 - `loop.index` — 0-based
 - `loop.count` — 1-based alias
 - `loop.first` — boolean
@@ -89,22 +94,26 @@
 - Inner `loop` shadows outer directly; access outer via `loop.parent`
 
 ### Undefined Variables
+
 - Default: render as `''` (silent)
 - `strict: true` → throws `UndefinedVariableError`
 - Null/undefined mid-chain in strict mode also throws
 
 ### Type Coercion Rules
+
 - `{{ count }}` where count is number → `String(value)` silently
 - Arithmetic with coercible strings: `"3" + 1 = 4`
 - Arithmetic with non-coercible → throws `RuntimeError`, no silent `NaN`
 - Division by zero → throws `RuntimeError`, no `Infinity`
 
 ### HTML Escaping
+
 - `{{ }}` → escapes `& < > " '`
 - `{{{ }}}` → raw, no escaping
 - Non-string values → `String(value)` before escaping
 
 ### Includes
+
 - Paths relative to `baseDir` only
 - Inherits full parent context
 - Dynamic path: `{% include varName %}` resolved at runtime
@@ -114,14 +123,17 @@
 - Error in included file shows chain: `RuntimeError in header.html:3 (included from page.html:12)`
 
 ### Scope Rules
+
 - `{% for %}` loop variable scoped to loop, does not leak out
 - `{% set %}` scoped to current block
 - Included files inherit full parent context
 
 ### Template Inheritance
+
 - Descoped — `extends`/`block`/`super` not in v1
 
 ### Engine Options
+
 ```ts
 type EngineOptions = {
   baseDir?: string;
@@ -130,11 +142,13 @@ type EngineOptions = {
   filters?: Record<string, FilterFn>;
 };
 ```
+
 - Filters registered at init only — immutable after construction
 - `renderFile` caches parsed AST by filepath
 - No custom delimiters
 
 ### API
+
 ```ts
 // Sync
 render(template: string, context: Record<string, unknown>): string
@@ -148,6 +162,7 @@ renderFile(path: string, context: Record<string, unknown>): Promise<string>
 ## Architecture
 
 ### Pipeline
+
 ```
 Template String
       │
@@ -162,12 +177,14 @@ Template String
 ```
 
 ### Lexer Modes
-| Mode | When | Emits |
-|------|------|-------|
-| `text` | Outside any tag | `TEXT` tokens verbatim |
+
+| Mode   | When                             | Emits                       |
+| ------ | -------------------------------- | --------------------------- |
+| `text` | Outside any tag                  | `TEXT` tokens verbatim      |
 | `code` | Inside `{{ }}` `{{{ }}}` `{% %}` | expression/statement tokens |
 
 Mode switches:
+
 - `{{{` → `OPEN_RAW_EXPR` + code mode (always check before `{{`)
 - `{{` → `OPEN_EXPR` + code mode
 - `{%` → `OPEN_BLOCK` + code mode
@@ -176,31 +193,64 @@ Mode switches:
 - `%}` → `CLOSE_BLOCK` + text mode
 
 ### Token Types
+
 ```ts
 const TOKEN_TYPES = defineEnum([
-  'TEXT',
-  'OPEN_EXPR', 'CLOSE_EXPR',
-  'OPEN_RAW_EXPR', 'CLOSE_RAW_EXPR',
-  'OPEN_BLOCK', 'CLOSE_BLOCK',
-  'IDENT', 'STRING', 'NUMBER',
-  'PLUS', 'MINUS', 'STAR', 'SLASH',
-  'PIPE', 'DOT', 'LBRACKET', 'RBRACKET',
-  'LPAREN', 'RPAREN', 'COMMA', 'COLON', 'QUESTION',
-  'GT', 'LT', 'EQ', 'NEQ', 'GTE', 'LTE',
-  'AND', 'OR', 'BANG',
-  'ASSIGN',
-  'IF', 'ELIF', 'ELSE', 'ENDIF',
-  'FOR', 'IN', 'ENDFOR',
-  'SET', 'INCLUDE',
-  'RAW', 'ENDRAW',
-  'NULL', 'TRUE', 'FALSE',
-  'EOF',
+  "TEXT",
+  "OPEN_EXPR",
+  "CLOSE_EXPR",
+  "OPEN_RAW_EXPR",
+  "CLOSE_RAW_EXPR",
+  "OPEN_BLOCK",
+  "CLOSE_BLOCK",
+  "IDENT",
+  "STRING",
+  "NUMBER",
+  "PLUS",
+  "MINUS",
+  "STAR",
+  "SLASH",
+  "PIPE",
+  "DOT",
+  "LBRACKET",
+  "RBRACKET",
+  "LPAREN",
+  "RPAREN",
+  "COMMA",
+  "COLON",
+  "QUESTION",
+  "GT",
+  "LT",
+  "EQ",
+  "NEQ",
+  "GTE",
+  "LTE",
+  "AND",
+  "OR",
+  "BANG",
+  "ASSIGN",
+  "IF",
+  "ELIF",
+  "ELSE",
+  "ENDIF",
+  "FOR",
+  "IN",
+  "ENDFOR",
+  "SET",
+  "INCLUDE",
+  "RAW",
+  "ENDRAW",
+  "NULL",
+  "TRUE",
+  "FALSE",
+  "EOF",
 ]);
 
 type TokenType = typeof TOKEN_TYPES.$type;
 ```
 
 ### Token Type
+
 ```ts
 type Token = {
   type: TokenType;
@@ -211,6 +261,7 @@ type Token = {
 ```
 
 ### AST Nodes (planned)
+
 ```
 TemplateNode        root — array of children
 TextNode            verbatim text
@@ -232,6 +283,7 @@ RawBlockNode        {%- raw -%}...{%- endraw -%}
 ```
 
 ### Error Types
+
 ```
 LexerError
 ParseError
@@ -249,6 +301,7 @@ Include errors: `ErrorType: message in file.html:3 (included from page.html:12)`
 ## Utilities
 
 ### `defineEnum` — `src/utils/const-enum.ts`
+
 Eliminates `{ PLUS: 'PLUS' }` redundancy. Compile-time duplicate detection.
 
 ```ts
@@ -289,11 +342,12 @@ export const defineEnum = <const T extends readonly [string, ...string[]]>(
 ```
 
 Usage:
+
 ```ts
-const TOKEN_TYPES = defineEnum(['PLUS', 'MINUS']);
-TOKEN_TYPES.PLUS                           // → 'PLUS'
+const TOKEN_TYPES = defineEnum(["PLUS", "MINUS"]);
+TOKEN_TYPES.PLUS; // → 'PLUS'
 type TokenType = typeof TOKEN_TYPES.$type; // → 'PLUS' | 'MINUS'
-TOKEN_TYPES.values                         // → ['PLUS', 'MINUS']
+TOKEN_TYPES.values; // → ['PLUS', 'MINUS']
 ```
 
 ---
@@ -301,27 +355,32 @@ TOKEN_TYPES.values                         // → ['PLUS', 'MINUS']
 ## Code Quality Rules
 
 ### Tooling
-- oxlint: `bunx oxlint`
-- oxfmt: `bunx oxfmt`
+
+- oxlint: `pnpm run lint`
+- oxfmt: `pnpm run format`
 - Run both before every paste/review
 
 ### TypeScript
+
 - Always `type`, never `interface`
 - `defineEnum` for all string enum constants
 - Exhaustive `never` in every `switch` dispatcher
 - Type guards (`value is X`) for narrowing — never cast with `as`
 
 ### No Classes — Functions Only
+
 - No classes anywhere in the codebase
 - Shared mutable state passed explicitly as a state argument
 - Example: `scanText(state: LexerState): void` — state passed in, mutated, never global
 
 ### Function Design
+
 - Single responsibility — one function, one job
 - ~20 lines max — if longer, split
 - Pure where possible; side effects only where necessary (advancing `pos`)
 
 ### File Scope Rule
+
 - If a file is only used within one module (e.g. only by `eval-for.ts`), it lives inside that module's folder
 - If a file is used by two or more modules, it lives in `utils/`
 - Examples:
@@ -330,6 +389,7 @@ TOKEN_TYPES.values                         // → ['PLUS', 'MINUS']
   - `coerce-string.ts` → inside `utils/` (used by evaluator + filters)
 
 ### Naming
+
 - Lexer functions: `scanX()`
 - Parser functions: `parseX()`
 - Evaluator functions: `evalX()`
@@ -337,11 +397,13 @@ TOKEN_TYPES.values                         // → ['PLUS', 'MINUS']
 - Helpers: `resolveIdent()`, `resolveMember()`, `escapeHtml()`, `coerceToString()`
 
 ### Errors
+
 - All in `src/errors/`, one file per error class, extend `Error`
 - Always include `line` and `col`
 - Never `throw 'string'` — always typed instance
 
 ### Tests
+
 - Mirror `src/` folder structure exactly under `tests/`
 - One `describe` per feature area
 - Happy path + error/edge cases
@@ -482,94 +544,94 @@ template-engine/
 
 ## Feature Build Order
 
-| Phase | Step Range | Features |
-|-------|-----------|----------|
-| 1 — Lexer | 1–9 | Full lexer + tests |
-| 2 — Parser foundation | 10–13 | AST types, TEXT, `{{ }}`, `{{{ }}}` |
-| 3 — Expressions | 14–22 | Arithmetic, logic, ternary, unary, grouping, member access, filters |
-| 4 — Blocks | 23–28 | if/elif/else, set, for, include, raw block + tests |
-| 5 — Evaluator core | 29–35 | Dispatcher, text, literals, binary, ternary, member, expression |
-| 6 — Filters | 36 | Registry, built-ins, evalFilter |
-| 7 — Block evaluation | 37–41 | evalIf, evalSet, evalFor, evalInclude, evalRawBlock |
-| 8 — Polish | 42–45 | Whitespace control, trimBlocks, strict mode, AST cache |
-| 9 — API + Tests | 46–48 | Full test suites, TemplateEngine class, integration tests |
+| Phase                 | Step Range | Features                                                            |
+| --------------------- | ---------- | ------------------------------------------------------------------- |
+| 1 — Lexer             | 1–9        | Full lexer + tests                                                  |
+| 2 — Parser foundation | 10–13      | AST types, TEXT, `{{ }}`, `{{{ }}}`                                 |
+| 3 — Expressions       | 14–22      | Arithmetic, logic, ternary, unary, grouping, member access, filters |
+| 4 — Blocks            | 23–28      | if/elif/else, set, for, include, raw block + tests                  |
+| 5 — Evaluator core    | 29–35      | Dispatcher, text, literals, binary, ternary, member, expression     |
+| 6 — Filters           | 36         | Registry, built-ins, evalFilter                                     |
+| 7 — Block evaluation  | 37–41      | evalIf, evalSet, evalFor, evalInclude, evalRawBlock                 |
+| 8 — Polish            | 42–45      | Whitespace control, trimBlocks, strict mode, AST cache              |
+| 9 — API + Tests       | 46–48      | Full test suites, TemplateEngine class, integration tests           |
 
 ---
 
 ## Step-by-Step Build Order
 
-| Step | What |
-|------|------|
-| 1 | `bun init`, install Vitest + oxlint + oxfmt, create `src/utils/const-enum.ts` with `defineEnum` |
-| 2 | Create `src/lexer/token-types.ts` — `TOKEN_TYPES` with `defineEnum`, derive `TokenType` |
-| 3 | Create `src/lexer/types.ts` — `Token` type, `LexerMode` type, `LexerState` type |
-| 4 | Create `src/lexer/index.ts` — `tokenize()` entry + main loop skeleton |
-| 5 | Create `src/lexer/scan-text.ts` — `scanText()` |
-| 6 | Create `src/lexer/scan-open-delimiter.ts` — `scanOpenDelimiter()` |
-| 7 | Create `src/lexer/scan-close-delimiter.ts` — `scanCloseDelimiter()` |
-| 8 | Create `src/lexer/keywords.ts` — keyword map |
-| 9 | Create `src/lexer/scan-ident.ts` — `scanIdent()` with keyword detection |
-| 10 | Create `src/lexer/scan-number.ts` — `scanNumber()` |
-| 11 | Create `src/lexer/scan-string.ts` — `scanString()` single + double quote |
-| 12 | Create `src/lexer/scan-operator.ts` — `scanOperator()` single + double char |
-| 13 | Wire all scanners into `tokenize()` loop, write lexer Vitest tests |
-| 14 | Create `src/parser/types.ts` — all AST node types + `ASTNode` union |
-| 15 | Create `src/parser/state.ts` — `ParserState`, `peek()`, `consume()`, `expect()`, `isAtEnd()` |
-| 16 | Create `src/parser/index.ts` — `parse()` entry |
-| 17 | Create `src/parser/parse-template.ts` — `parseTemplate()` root |
-| 18 | Create `src/parser/parse-primary.ts` — `parsePrimary()` literals, ident, parens |
-| 19 | Create `src/parser/parse-unary.ts` — `parseUnary()` |
-| 20 | Create `src/parser/parse-binary.ts` — `parseBinaryOp()` with precedence |
-| 21 | Create `src/parser/parse-logical.ts` — `parseLogical()` |
-| 22 | Create `src/parser/parse-ternary.ts` — `parseTernary()` |
-| 23 | Create `src/parser/parse-member.ts` — `parseMemberAccess()`, `parseBracketAccess()` |
-| 24 | Create `src/parser/parse-filter.ts` — `parseFilterChain()` |
-| 25 | Create `src/parser/parse-expression.ts` — `parseExpression()`, `parseRawExpression()` |
-| 26 | Create `src/parser/parse-if.ts` — `parseIf()` |
-| 27 | Create `src/parser/parse-set.ts` — `parseSet()` |
-| 28 | Create `src/parser/parse-for.ts` — `parseFor()` |
-| 29 | Create `src/parser/parse-include.ts` — `parseInclude()` |
-| 30 | Create `src/parser/parse-raw-block.ts` — `parseRawBlock()` |
-| 31 | Write parser Vitest tests |
-| 32 | Create `src/errors/` — all error files + `index.ts` |
-| 33 | Create `src/utils/escape-html.ts` — `escapeHtml()` |
-| 34 | Create `src/utils/coerce-string.ts` — `coerceToString()` |
-| 35 | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions` |
-| 36 | Create `src/evaluator/index.ts` — `evaluate()` dispatcher with exhaustive `never` |
-| 37 | Create `src/evaluator/eval-text.ts`, `eval-literal.ts`, `eval-identifier.ts` |
-| 38 | Create `src/evaluator/eval-binary.ts`, `eval-unary.ts` |
-| 39 | Create `src/evaluator/eval-ternary.ts` |
-| 40 | Create `src/evaluator/eval-member.ts` |
-| 41 | Create `src/evaluator/eval-expression.ts` |
-| 42 | Create `src/filters/types.ts`, `filters/index.ts` — registry + `applyFilter()` |
-| 43 | Create all built-in filter files in `src/filters/` |
-| 44 | Create `src/evaluator/eval-filter.ts` |
-| 45 | Create `src/evaluator/eval-if.ts` |
-| 46 | Create `src/evaluator/eval-set.ts` |
-| 47 | Create `src/evaluator/loop-context.ts` + `eval-for.ts` |
-| 48 | Create `src/evaluator/eval-include.ts` — circular detection, error chain |
-| 49 | Create `src/evaluator/eval-raw-block.ts` |
-| 50 | Whitespace control — dash trimming |
-| 51 | `trimBlocks` engine option |
-| 52 | Strict mode wired through evaluator |
-| 53 | AST cache in `renderFile` |
-| 54 | Write full evaluator Vitest tests |
-| 55 | Create `src/index.ts` — `TemplateEngine` public API |
-| 56 | Write integration tests |
+| Step | What                                                                                             |
+| ---- | ------------------------------------------------------------------------------------------------ |
+| 1    | `pnpm init`, install Vitest + oxlint + oxfmt, create `src/utils/const-enum.ts` with `defineEnum` |
+| 2    | Create `src/lexer/token-types.ts` — `TOKEN_TYPES` with `defineEnum`, derive `TokenType`          |
+| 3    | Create `src/lexer/types.ts` — `Token` type, `LexerMode` type, `LexerState` type                  |
+| 4    | Create `src/lexer/index.ts` — `tokenize()` entry + main loop skeleton                            |
+| 5    | Create `src/lexer/scan-text.ts` — `scanText()`                                                   |
+| 6    | Create `src/lexer/scan-open-delimiter.ts` — `scanOpenDelimiter()`                                |
+| 7    | Create `src/lexer/scan-close-delimiter.ts` — `scanCloseDelimiter()`                              |
+| 8    | Create `src/lexer/keywords.ts` — keyword map                                                     |
+| 9    | Create `src/lexer/scan-ident.ts` — `scanIdent()` with keyword detection                          |
+| 10   | Create `src/lexer/scan-number.ts` — `scanNumber()`                                               |
+| 11   | Create `src/lexer/scan-string.ts` — `scanString()` single + double quote                         |
+| 12   | Create `src/lexer/scan-operator.ts` — `scanOperator()` single + double char                      |
+| 13   | Wire all scanners into `tokenize()` loop, write lexer Vitest tests                               |
+| 14   | Create `src/parser/types.ts` — all AST node types + `ASTNode` union                              |
+| 15   | Create `src/parser/state.ts` — `ParserState`, `peek()`, `consume()`, `expect()`, `isAtEnd()`     |
+| 16   | Create `src/parser/index.ts` — `parse()` entry                                                   |
+| 17   | Create `src/parser/parse-template.ts` — `parseTemplate()` root                                   |
+| 18   | Create `src/parser/parse-primary.ts` — `parsePrimary()` literals, ident, parens                  |
+| 19   | Create `src/parser/parse-unary.ts` — `parseUnary()`                                              |
+| 20   | Create `src/parser/parse-binary.ts` — `parseBinaryOp()` with precedence                          |
+| 21   | Create `src/parser/parse-logical.ts` — `parseLogical()`                                          |
+| 22   | Create `src/parser/parse-ternary.ts` — `parseTernary()`                                          |
+| 23   | Create `src/parser/parse-member.ts` — `parseMemberAccess()`, `parseBracketAccess()`              |
+| 24   | Create `src/parser/parse-filter.ts` — `parseFilterChain()`                                       |
+| 25   | Create `src/parser/parse-expression.ts` — `parseExpression()`, `parseRawExpression()`            |
+| 26   | Create `src/parser/parse-if.ts` — `parseIf()`                                                    |
+| 27   | Create `src/parser/parse-set.ts` — `parseSet()`                                                  |
+| 28   | Create `src/parser/parse-for.ts` — `parseFor()`                                                  |
+| 29   | Create `src/parser/parse-include.ts` — `parseInclude()`                                          |
+| 30   | Create `src/parser/parse-raw-block.ts` — `parseRawBlock()`                                       |
+| 31   | Write parser Vitest tests                                                                        |
+| 32   | Create `src/errors/` — all error files + `index.ts`                                              |
+| 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               |
+| 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         |
+| 35   | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions`                                   |
+| 36   | Create `src/evaluator/index.ts` — `evaluate()` dispatcher with exhaustive `never`                |
+| 37   | Create `src/evaluator/eval-text.ts`, `eval-literal.ts`, `eval-identifier.ts`                     |
+| 38   | Create `src/evaluator/eval-binary.ts`, `eval-unary.ts`                                           |
+| 39   | Create `src/evaluator/eval-ternary.ts`                                                           |
+| 40   | Create `src/evaluator/eval-member.ts`                                                            |
+| 41   | Create `src/evaluator/eval-expression.ts`                                                        |
+| 42   | Create `src/filters/types.ts`, `filters/index.ts` — registry + `applyFilter()`                   |
+| 43   | Create all built-in filter files in `src/filters/`                                               |
+| 44   | Create `src/evaluator/eval-filter.ts`                                                            |
+| 45   | Create `src/evaluator/eval-if.ts`                                                                |
+| 46   | Create `src/evaluator/eval-set.ts`                                                               |
+| 47   | Create `src/evaluator/loop-context.ts` + `eval-for.ts`                                           |
+| 48   | Create `src/evaluator/eval-include.ts` — circular detection, error chain                         |
+| 49   | Create `src/evaluator/eval-raw-block.ts`                                                         |
+| 50   | Whitespace control — dash trimming                                                               |
+| 51   | `trimBlocks` engine option                                                                       |
+| 52   | Strict mode wired through evaluator                                                              |
+| 53   | AST cache in `renderFile`                                                                        |
+| 54   | Write full evaluator Vitest tests                                                                |
+| 55   | Create `src/index.ts` — `TemplateEngine` public API                                              |
+| 56   | Write integration tests                                                                          |
 
 ---
 
 ## Mental Model Map (calculator → template engine)
 
-| Calculator | Template Engine |
-|-----------|----------------|
-| `NUMBER`, `IDENT` tokens | Same + `TEXT` token |
-| Single-mode lexer | Dual-mode lexer (`text` / `code`) |
-| Expression AST nodes | Same inside `{{ }}` |
-| Program root node | `TemplateNode` |
-| Tree-walking evaluator | Same, outputs `string` not `number` |
-| No output concept | `TextNode` → copy verbatim |
-| Single error class | Typed errors per phase, one file each |
+| Calculator               | Template Engine                       |
+| ------------------------ | ------------------------------------- |
+| `NUMBER`, `IDENT` tokens | Same + `TEXT` token                   |
+| Single-mode lexer        | Dual-mode lexer (`text` / `code`)     |
+| Expression AST nodes     | Same inside `{{ }}`                   |
+| Program root node        | `TemplateNode`                        |
+| Tree-walking evaluator   | Same, outputs `string` not `number`   |
+| No output concept        | `TextNode` → copy verbatim            |
+| Single error class       | Typed errors per phase, one file each |
 
 ---
 
