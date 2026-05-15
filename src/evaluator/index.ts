@@ -1,0 +1,51 @@
+import { RuntimeError } from "../errors";
+import type { ASTNode } from "../parser/types";
+import { evalText } from "./eval-text";
+import type { EvalContext } from "./types";
+
+export const evaluate = (node: ASTNode, ctx: EvalContext): string => {
+  switch (node.type) {
+    case "Template": {
+      return node.children.map((child) => evaluate(child, ctx)).join("");
+    }
+    case "Text": {
+      return evalText(node);
+    }
+    case "Expression": {
+      // TODO: Implement in eval-expression.ts
+      return "";
+    }
+    case "RawExpression": {
+      // TODO: Implement in eval-expression.ts
+      return "";
+    }
+    case "If": {
+      // TODO: Implement in eval-if.ts
+      return "";
+    }
+    case "For": {
+      // TODO: Implement in eval-for.ts
+      return "";
+    }
+    case "Set": {
+      // TODO: Implement in eval-set.ts
+      return "";
+    }
+    case "Include": {
+      // TODO: Implement in eval-include.ts
+      return "";
+    }
+    case "RawBlock": {
+      // TODO: Implement in eval-raw-block.ts
+      return node.value;
+    }
+    default: {
+      const exhaustiveCheck: never = node;
+      throw new RuntimeError(
+        `Unhandled node type: ${JSON.stringify(exhaustiveCheck)}`,
+        0,
+        0,
+      );
+    }
+  }
+};

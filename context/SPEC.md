@@ -596,10 +596,10 @@ template-engine/
 | 32   | Create `src/errors/` — all error files + `index.ts`                                              | Done   |
 | 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               | Done   |
 | 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         | Done   |
-| 35   | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions`                                   |
-| 36   | Create `src/evaluator/index.ts` — `evaluate()` dispatcher with exhaustive `never`                |
-| 37   | Create `src/evaluator/eval-text.ts`, `eval-literal.ts`, `eval-identifier.ts`                     |
-| 38   | Create `src/evaluator/eval-binary.ts`, `eval-unary.ts`                                           |
+| 35   | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions`                                   | Done   |
+| 36   | Create `src/evaluator/index.ts` — `evaluate()` dispatcher with exhaustive `never`                | Done   |
+| 37   | Create `src/evaluator/eval-text.ts`, `eval-literal.ts`, `eval-identifier.ts`                     | Done   |
+| 38   | Create `src/evaluator/eval-binary.ts`, `eval-unary.ts`, `eval-logical.ts`                        | Done   |
 | 39   | Create `src/evaluator/eval-ternary.ts`                                                           |
 | 40   | Create `src/evaluator/eval-member.ts`                                                            |
 | 41   | Create `src/evaluator/eval-expression.ts`                                                        |
