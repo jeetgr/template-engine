@@ -595,7 +595,7 @@ template-engine/
 | 31   | Write parser Vitest tests                                                                        | Done   |
 | 32   | Create `src/errors/` — all error files + `index.ts`                                              | Done   |
 | 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               | Done   |
-| 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         |
+| 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         | Done   |
 | 35   | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions`                                   |
 | 36   | Create `src/evaluator/index.ts` — `evaluate()` dispatcher with exhaustive `never`                |
 | 37   | Create `src/evaluator/eval-text.ts`, `eval-literal.ts`, `eval-identifier.ts`                     |

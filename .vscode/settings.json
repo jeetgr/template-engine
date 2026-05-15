@@ -17,6 +17,7 @@
   "files.associations": {
     "*.css": "tailwindcss"
   },
+  "oxc.enable": true,
   "tailwindCSS.classFunctions": ["cva", "cn"],
   "[css]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
