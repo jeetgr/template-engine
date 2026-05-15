@@ -6,6 +6,7 @@ import { evalExpression } from "./eval-expression";
 import { evalFor } from "./eval-for";
 import { evalIf } from "./eval-if";
 import { evalInclude } from "./eval-include";
+import { evalRawBlock } from "./eval-raw-block";
 import { evalSet } from "./eval-set";
 import { evalText } from "./eval-text";
 import type { EvalContext } from "./types";
@@ -39,8 +40,7 @@ export const evaluate = (node: ASTNode, ctx: EvalContext): string => {
       return evalInclude(node, ctx, evaluate);
     }
     case "RawBlock": {
-      // TODO: Implement in eval-raw-block.ts
-      return node.value;
+      return evalRawBlock(node);
     }
     default: {
       const exhaustiveCheck: never = node;
