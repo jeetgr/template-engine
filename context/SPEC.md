@@ -612,7 +612,7 @@ template-engine/
 | 48   | Create `src/evaluator/eval-include.ts` — circular detection, error chain                         | Done   |
 | 49   | Create `src/evaluator/eval-raw-block.ts`                                                         | Done   |
 | 50   | Whitespace control — dash trimming                                                               | Done   |
-| 51   | `trimBlocks` engine option                                                                       |
+| 51   | `trimBlocks` engine option                                                                       | Done   |
 | 52   | Strict mode wired through evaluator                                                              |
 | 53   | AST cache in `renderFile`                                                                        |
 | 54   | Write full evaluator Vitest tests                                                                |

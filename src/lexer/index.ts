@@ -25,7 +25,14 @@ const scanCode = (state: LexerState): void => {
   advance(state);
 };
 
-export const tokenize = (input: string): Token[] => {
+export type TokenizeOptions = {
+  trimBlocks?: boolean;
+};
+
+export const tokenize = (
+  input: string,
+  options: TokenizeOptions = {},
+): Token[] => {
   const state: LexerState = {
     input,
     tokens: [],
@@ -70,6 +77,18 @@ export const tokenize = (input: string): Token[] => {
       const next = tokens[i + 1];
       if (next && next.type === TOKEN_TYPES.TEXT) {
         next.value = next.value.trimStart();
+      }
+    }
+
+    // trimBlocks: remove first newline after {% ... %}
+    if (
+      options.trimBlocks &&
+      token.type === TOKEN_TYPES.CLOSE_BLOCK &&
+      i < tokens.length - 1
+    ) {
+      const next = tokens[i + 1];
+      if (next && next.type === TOKEN_TYPES.TEXT) {
+        next.value = next.value.replace(/^\r?\n/, "");
       }
     }
   }
