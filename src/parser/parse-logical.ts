@@ -1,3 +1,4 @@
+import { ParseError } from "../errors";
 import { TOKEN_TYPES } from "../lexer/token-types";
 import type { Token } from "../lexer/types";
 import { parseBinaryOp } from "./parse-binary";
@@ -25,7 +26,7 @@ const parseLeftAssociative = (
 
     expression = {
       type: "LogicalOp",
-      operator: toLogicalOperator(token.value),
+      operator: toLogicalOperator(token.value, token),
       left: expression,
       right: parseOperand(state),
       token,
@@ -39,10 +40,14 @@ const isOrOperator = (token: Token): boolean => token.type === TOKEN_TYPES.OR;
 
 const isAndOperator = (token: Token): boolean => token.type === TOKEN_TYPES.AND;
 
-const toLogicalOperator = (value: string): LogicalOperator => {
+const toLogicalOperator = (value: string, token: Token): LogicalOperator => {
   if (value === "&&" || value === "||") {
     return value;
   }
 
-  throw new Error(`Invalid logical operator ${value}`);
+  throw new ParseError(
+    `Invalid logical operator '${value}'`,
+    token.line,
+    token.col,
+  );
 };

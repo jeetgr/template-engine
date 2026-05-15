@@ -586,14 +586,14 @@ template-engine/
 | 22   | Create `src/parser/parse-ternary.ts` — `parseTernary()`                                          | Done   |
 | 23   | Create `src/parser/parse-member.ts` — `parseMemberAccess()`, `parseBracketAccess()`              | Done   |
 | 24   | Create `src/parser/parse-filter.ts` — `parseFilterChain()`                                       | Done   |
-| 25   | Create `src/parser/parse-expression.ts` — `parseExpression()`, `parseRawExpression()`            |
-| 26   | Create `src/parser/parse-if.ts` — `parseIf()`                                                    |
-| 27   | Create `src/parser/parse-set.ts` — `parseSet()`                                                  |
-| 28   | Create `src/parser/parse-for.ts` — `parseFor()`                                                  |
-| 29   | Create `src/parser/parse-include.ts` — `parseInclude()`                                          |
-| 30   | Create `src/parser/parse-raw-block.ts` — `parseRawBlock()`                                       |
+| 25   | Create `src/parser/parse-expression.ts` — `parseExpression()`, `parseRawExpression()`            | Done   |
+| 26   | Create `src/parser/parse-if.ts` — `parseIf()`                                                    | Done   |
+| 27   | Create `src/parser/parse-set.ts` — `parseSet()`                                                  | Done   |
+| 28   | Create `src/parser/parse-for.ts` — `parseFor()`                                                  | Done   |
+| 29   | Create `src/parser/parse-include.ts` — `parseInclude()`                                          | Done   |
+| 30   | Create `src/parser/parse-raw-block.ts` — `parseRawBlock()`                                       | Done   |
 | 31   | Write parser Vitest tests                                                                        |
-| 32   | Create `src/errors/` — all error files + `index.ts`                                              |
+| 32   | Create `src/errors/` — all error files + `index.ts`                                              | Done   |
 | 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               |
 | 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         |
 | 35   | Create `src/evaluator/types.ts` — `EvalContext`, `EvalOptions`                                   |

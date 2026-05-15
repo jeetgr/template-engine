@@ -1,4 +1,6 @@
+import { ParseError } from "../errors";
 import { TOKEN_TYPES } from "../lexer/token-types";
+import type { Token } from "../lexer/types";
 import { parseFilterChain } from "./parse-filter";
 import { consume, peek, type ParserState } from "./state";
 import type { ExprNode, UnaryOperator } from "./types";
@@ -11,7 +13,7 @@ export const parseUnary = (state: ParserState): ExprNode => {
 
     return {
       type: "UnaryOp",
-      operator: toUnaryOperator(token.value),
+      operator: toUnaryOperator(token.value, token),
       argument: parseUnary(state),
       token,
     };
@@ -20,10 +22,14 @@ export const parseUnary = (state: ParserState): ExprNode => {
   return parseFilterChain(state);
 };
 
-const toUnaryOperator = (value: string): UnaryOperator => {
+const toUnaryOperator = (value: string, token: Token): UnaryOperator => {
   if (value === "!" || value === "-") {
     return value;
   }
 
-  throw new Error(`Invalid unary operator ${value}`);
+  throw new ParseError(
+    `Invalid unary operator '${value}'`,
+    token.line,
+    token.col,
+  );
 };

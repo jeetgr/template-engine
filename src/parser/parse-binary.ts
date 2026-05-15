@@ -1,3 +1,4 @@
+import { ParseError } from "../errors";
 import { TOKEN_TYPES } from "../lexer/token-types";
 import type { Token } from "../lexer/types";
 import { parseUnary } from "./parse-unary";
@@ -29,7 +30,7 @@ const parseLeftAssociative = (
 
     expression = {
       type: "BinaryOp",
-      operator: toBinaryOperator(token.value),
+      operator: toBinaryOperator(token.value, token),
       left: expression,
       right: parseOperand(state),
       token,
@@ -53,7 +54,7 @@ const isTermOperator = (token: Token): boolean =>
 const isFactorOperator = (token: Token): boolean =>
   token.type === TOKEN_TYPES.STAR || token.type === TOKEN_TYPES.SLASH;
 
-const toBinaryOperator = (value: string): BinaryOperator => {
+const toBinaryOperator = (value: string, token: Token): BinaryOperator => {
   if (
     value === "+" ||
     value === "-" ||
@@ -69,5 +70,9 @@ const toBinaryOperator = (value: string): BinaryOperator => {
     return value;
   }
 
-  throw new Error(`Invalid binary operator ${value}`);
+  throw new ParseError(
+    `Invalid binary operator '${value}'`,
+    token.line,
+    token.col,
+  );
 };

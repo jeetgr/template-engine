@@ -1,11 +1,12 @@
 import { TOKEN_TYPES } from "../lexer/token-types";
+import { parseExpressionValue } from "./parse-expression-value";
 import { parsePrimary } from "./parse-primary";
 import { expect, match, previous } from "./state";
 import type { ParserState } from "./state";
 import type { ExprNode } from "./types";
 
 export const parseMemberAccess = (state: ParserState): ExprNode => {
-  let expression = parsePrimary(state);
+  let expression = parsePrimary(state, parseExpressionValue);
 
   while (true) {
     if (match(state, TOKEN_TYPES.DOT)) {
@@ -36,7 +37,7 @@ const parseDotAccess = (state: ParserState, object: ExprNode): ExprNode => {
 
 const parseBracketAccess = (state: ParserState, object: ExprNode): ExprNode => {
   const bracketToken = previous(state);
-  const property = parsePrimary(state);
+  const property = parseExpressionValue(state);
 
   expect(state, TOKEN_TYPES.RBRACKET);
 
