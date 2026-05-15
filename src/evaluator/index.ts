@@ -4,6 +4,7 @@ import { coerceToString } from "../utils/coerce-string";
 import { escapeHtml } from "../utils/escape-html";
 import { evalExpression } from "./eval-expression";
 import { evalIf } from "./eval-if";
+import { evalSet } from "./eval-set";
 import { evalText } from "./eval-text";
 import type { EvalContext } from "./types";
 
@@ -31,8 +32,7 @@ export const evaluate = (node: ASTNode, ctx: EvalContext): string => {
       return "";
     }
     case "Set": {
-      // TODO: Implement in eval-set.ts
-      return "";
+      return evalSet(node, ctx);
     }
     case "Include": {
       // TODO: Implement in eval-include.ts
