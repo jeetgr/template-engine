@@ -178,3 +178,56 @@ export type ASTNode =
   | SetNode
   | IncludeNode
   | RawBlockNode;
+
+// --- Type Guards ---
+
+export const isTextNode = (node: ASTNode): node is TextNode =>
+  node.type === "Text";
+
+export const isExpressionNode = (node: ASTNode): node is ExpressionNode =>
+  node.type === "Expression";
+
+export const isRawExpressionNode = (node: ASTNode): node is RawExpressionNode =>
+  node.type === "RawExpression";
+
+export const isIdentifierNode = (node: ExprNode): node is IdentifierNode =>
+  node.type === "Identifier";
+
+export const isLiteralNode = (node: ExprNode): node is LiteralNode =>
+  node.type === "Literal";
+
+export const isUnaryOpNode = (node: ExprNode): node is UnaryOpNode =>
+  node.type === "UnaryOp";
+
+export const isBinaryOpNode = (node: ExprNode): node is BinaryOpNode =>
+  node.type === "BinaryOp";
+
+export const isLogicalOpNode = (node: ExprNode): node is LogicalOpNode =>
+  node.type === "LogicalOp";
+
+export const isTernaryNode = (node: ExprNode): node is TernaryNode =>
+  node.type === "Ternary";
+
+export const isMemberAccessNode = (node: ExprNode): node is MemberAccessNode =>
+  node.type === "MemberAccess";
+
+export const isBracketAccessNode = (
+  node: ExprNode,
+): node is BracketAccessNode => node.type === "BracketAccess";
+
+export const isFilterNode = (node: ExprNode): node is FilterNode =>
+  node.type === "Filter";
+
+export const isIfNode = (node: ASTNode): node is IfNode => node.type === "If";
+
+export const isForNode = (node: ASTNode): node is ForNode =>
+  node.type === "For";
+
+export const isSetNode = (node: ASTNode): node is SetNode =>
+  node.type === "Set";
+
+export const isIncludeNode = (node: ASTNode): node is IncludeNode =>
+  node.type === "Include";
+
+export const isRawBlockNode = (node: ASTNode): node is RawBlockNode =>
+  node.type === "RawBlock";

@@ -592,7 +592,7 @@ template-engine/
 | 28   | Create `src/parser/parse-for.ts` — `parseFor()`                                                  | Done   |
 | 29   | Create `src/parser/parse-include.ts` — `parseInclude()`                                          | Done   |
 | 30   | Create `src/parser/parse-raw-block.ts` — `parseRawBlock()`                                       | Done   |
-| 31   | Write parser Vitest tests                                                                        |
+| 31   | Write parser Vitest tests                                                                        | Done   |
 | 32   | Create `src/errors/` — all error files + `index.ts`                                              | Done   |
 | 33   | Create `src/utils/escape-html.ts` — `escapeHtml()`                                               |
 | 34   | Create `src/utils/coerce-string.ts` — `coerceToString()`                                         |
