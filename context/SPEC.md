@@ -572,7 +572,7 @@ template-engine/
 | 8    | Create `src/lexer/keywords.ts` — keyword map                                                     | Done   |
 | 9    | Create `src/lexer/scan-ident.ts` — `scanIdent()` with keyword detection                          | Done   |
 | 10   | Create `src/lexer/scan-number.ts` — `scanNumber()`                                               | Done   |
-| 11   | Create `src/lexer/scan-string.ts` — `scanString()` single + double quote                         |
+| 11   | Create `src/lexer/scan-string.ts` — `scanString()` single + double quote                         | Done   |
 | 12   | Create `src/lexer/scan-operator.ts` — `scanOperator()` single + double char                      |
 | 13   | Wire all scanners into `tokenize()` loop, write lexer Vitest tests                               |
 | 14   | Create `src/parser/types.ts` — all AST node types + `ASTNode` union                              |
