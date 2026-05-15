@@ -1,5 +1,6 @@
 import { TOKEN_TYPES } from "../lexer/token-types";
 import type { Token } from "../lexer/types";
+import { parseExpressionValue } from "./parse-expression-value";
 import { consume, expect, match, peek, type ParserState } from "./state";
 import type { ExprNode, LiteralValue } from "./types";
 
@@ -42,7 +43,7 @@ export const parsePrimary = (state: ParserState): ExprNode => {
   }
 
   if (match(state, TOKEN_TYPES.LPAREN)) {
-    const expression = parsePrimary(state);
+    const expression = parseExpressionValue(state);
     expect(state, TOKEN_TYPES.RPAREN);
     return expression;
   }

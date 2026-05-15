@@ -583,7 +583,7 @@ template-engine/
 | 19   | Create `src/parser/parse-unary.ts` — `parseUnary()`                                              | Done   |
 | 20   | Create `src/parser/parse-binary.ts` — `parseBinaryOp()` with precedence                          | Done   |
 | 21   | Create `src/parser/parse-logical.ts` — `parseLogical()`                                          | Done   |
-| 22   | Create `src/parser/parse-ternary.ts` — `parseTernary()`                                          |
+| 22   | Create `src/parser/parse-ternary.ts` — `parseTernary()`                                          | Done   |
 | 23   | Create `src/parser/parse-member.ts` — `parseMemberAccess()`, `parseBracketAccess()`              |
 | 24   | Create `src/parser/parse-filter.ts` — `parseFilterChain()`                                       |
 | 25   | Create `src/parser/parse-expression.ts` — `parseExpression()`, `parseRawExpression()`            |
