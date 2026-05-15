@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "oxlint --fix",
+    "lint": "oxlint --fix --type-aware --type-check",
     "format": "oxfmt --write .",
     "test": "vitest",
     "check": "pnpm lint && pnpm format && pnpm test"

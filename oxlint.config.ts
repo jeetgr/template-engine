@@ -3,9 +3,6 @@ import { defineConfig } from "oxlint";
 export default defineConfig({
   plugins: ["typescript", "unicorn", "import"],
   env: { node: true },
-  options: {
-    typeAware: true,
-  },
   categories: {
     correctness: "error",
     suspicious: "warn",
