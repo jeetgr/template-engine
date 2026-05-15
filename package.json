@@ -5,8 +5,8 @@
   "scripts": {
     "lint": "oxlint --fix",
     "format": "oxfmt --write .",
-    "check": "pnpm lint && pnpm format",
-    "test": "vitest"
+    "test": "vitest",
+    "check": "pnpm lint && pnpm format && pnpm test"
   },
   "devDependencies": {
     "@types/bun": "latest",
