@@ -560,15 +560,15 @@ template-engine/
 
 ## Step-by-Step Build Order
 
-| Step | What                                                                                             |
-| ---- | ------------------------------------------------------------------------------------------------ |
-| 1    | `pnpm init`, install Vitest + oxlint + oxfmt, create `src/utils/const-enum.ts` with `defineEnum` |
-| 2    | Create `src/lexer/token-types.ts` — `TOKEN_TYPES` with `defineEnum`, derive `TokenType`          |
-| 3    | Create `src/lexer/types.ts` — `Token` type, `LexerMode` type, `LexerState` type                  |
-| 4    | Create `src/lexer/index.ts` — `tokenize()` entry + main loop skeleton                            |
-| 5    | Create `src/lexer/scan-text.ts` — `scanText()`                                                   |
-| 6    | Create `src/lexer/scan-open-delimiter.ts` — `scanOpenDelimiter()`                                |
-| 7    | Create `src/lexer/scan-close-delimiter.ts` — `scanCloseDelimiter()`                              |
+| Step | What                                                                                             | Status |
+| ---- | ------------------------------------------------------------------------------------------------ | ------ |
+| 1    | `pnpm init`, install Vitest + oxlint + oxfmt, create `src/utils/const-enum.ts` with `defineEnum` | Done   |
+| 2    | Create `src/lexer/token-types.ts` — `TOKEN_TYPES` with `defineEnum`, derive `TokenType`          | Done   |
+| 3    | Create `src/lexer/types.ts` — `Token` type, `LexerMode` type, `LexerState` type                  | Done   |
+| 4    | Create `src/lexer/index.ts` — `tokenize()` entry + main loop skeleton                            | Done   |
+| 5    | Create `src/lexer/scan-text.ts` — `scanText()`                                                   | Done   |
+| 6    | Create `src/lexer/scan-open-delimiter.ts` — `scanOpenDelimiter()`                                | Done   |
+| 7    | Create `src/lexer/scan-close-delimiter.ts` — `scanCloseDelimiter()`                              | Done   |
 | 8    | Create `src/lexer/keywords.ts` — keyword map                                                     |
 | 9    | Create `src/lexer/scan-ident.ts` — `scanIdent()` with keyword detection                          |
 | 10   | Create `src/lexer/scan-number.ts` — `scanNumber()`                                               |

@@ -1,6 +1,7 @@
+import { scanCloseDelimiter } from "./scan-close-delimiter";
 import { scanOpenDelimiter } from "./scan-open-delimiter";
 import { scanText } from "./scan-text";
-import { addToken, isAtEnd } from "./state";
+import { addToken, advance, isAtEnd } from "./state";
 import { TOKEN_TYPES } from "./token-types";
 import type { LexerState, Token } from "./types";
 
@@ -22,9 +23,14 @@ export const tokenize = (input: string): Token[] => {
         scanOpenDelimiter(state);
       }
 
-      break;
+      continue;
     }
-    break;
+
+    if (scanCloseDelimiter(state)) {
+      continue;
+    }
+
+    advance(state);
   }
 
   addToken(state, TOKEN_TYPES.EOF, "");
