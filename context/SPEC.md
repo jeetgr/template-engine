@@ -585,7 +585,7 @@ template-engine/
 | 21   | Create `src/parser/parse-logical.ts` — `parseLogical()`                                          | Done   |
 | 22   | Create `src/parser/parse-ternary.ts` — `parseTernary()`                                          | Done   |
 | 23   | Create `src/parser/parse-member.ts` — `parseMemberAccess()`, `parseBracketAccess()`              | Done   |
-| 24   | Create `src/parser/parse-filter.ts` — `parseFilterChain()`                                       |
+| 24   | Create `src/parser/parse-filter.ts` — `parseFilterChain()`                                       | Done   |
 | 25   | Create `src/parser/parse-expression.ts` — `parseExpression()`, `parseRawExpression()`            |
 | 26   | Create `src/parser/parse-if.ts` — `parseIf()`                                                    |
 | 27   | Create `src/parser/parse-set.ts` — `parseSet()`                                                  |

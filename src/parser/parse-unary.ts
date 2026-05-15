@@ -1,5 +1,5 @@
 import { TOKEN_TYPES } from "../lexer/token-types";
-import { parseMemberAccess } from "./parse-member";
+import { parseFilterChain } from "./parse-filter";
 import { consume, peek, type ParserState } from "./state";
 import type { ExprNode, UnaryOperator } from "./types";
 
@@ -17,7 +17,7 @@ export const parseUnary = (state: ParserState): ExprNode => {
     };
   }
 
-  return parseMemberAccess(state);
+  return parseFilterChain(state);
 };
 
 const toUnaryOperator = (value: string): UnaryOperator => {
