@@ -28,6 +28,9 @@ export const evalFor = (
 
   // Save current scope to restore later
   const originalLocals = { ...ctx.locals };
+  const parentLoop = isLoopContext(ctx.locals["loop"])
+    ? ctx.locals["loop"]
+    : undefined;
 
   try {
     for (let i = 0; i < items.length; i++) {
@@ -36,8 +39,6 @@ export const evalFor = (
       const [key, value] = item;
 
       // Set loop context
-      const currentLoop = ctx.locals["loop"];
-      const parentLoop = isLoopContext(currentLoop) ? currentLoop : undefined;
       ctx.locals["loop"] = createLoopContext(i, items.length, parentLoop);
 
       // Set iteration variables
