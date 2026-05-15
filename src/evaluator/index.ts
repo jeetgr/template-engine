@@ -3,6 +3,7 @@ import type { ASTNode } from "../parser/types";
 import { coerceToString } from "../utils/coerce-string";
 import { escapeHtml } from "../utils/escape-html";
 import { evalExpression } from "./eval-expression";
+import { evalFor } from "./eval-for";
 import { evalIf } from "./eval-if";
 import { evalSet } from "./eval-set";
 import { evalText } from "./eval-text";
@@ -28,8 +29,7 @@ export const evaluate = (node: ASTNode, ctx: EvalContext): string => {
       return evalIf(node, ctx, evaluate);
     }
     case "For": {
-      // TODO: Implement in eval-for.ts
-      return "";
+      return evalFor(node, ctx, evaluate);
     }
     case "Set": {
       return evalSet(node, ctx);

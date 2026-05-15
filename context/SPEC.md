@@ -608,7 +608,7 @@ template-engine/
 | 44   | Create `src/evaluator/eval-filter.ts`                                                            | Done   |
 | 45   | Create `src/evaluator/eval-if.ts`                                                                | Done   |
 | 46   | Create `src/evaluator/eval-set.ts`                                                               | Done   |
-| 47   | Create `src/evaluator/loop-context.ts` + `eval-for.ts`                                           |
+| 47   | Create `src/evaluator/loop-context.ts` + `eval-for.ts`                                           | Done   |
 | 48   | Create `src/evaluator/eval-include.ts` — circular detection, error chain                         |
 | 49   | Create `src/evaluator/eval-raw-block.ts`                                                         |
 | 50   | Whitespace control — dash trimming                                                               |
