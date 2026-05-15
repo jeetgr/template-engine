@@ -1,4 +1,5 @@
 import { scanCloseDelimiter } from "./scan-close-delimiter";
+import { scanIdent } from "./scan-ident";
 import { scanOpenDelimiter } from "./scan-open-delimiter";
 import { scanText } from "./scan-text";
 import { addToken, advance, isAtEnd } from "./state";
@@ -27,6 +28,10 @@ export const tokenize = (input: string): Token[] => {
     }
 
     if (scanCloseDelimiter(state)) {
+      continue;
+    }
+
+    if (scanIdent(state)) {
       continue;
     }
 
