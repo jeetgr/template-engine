@@ -579,7 +579,7 @@ template-engine/
 | 15   | Create `src/parser/state.ts` — `ParserState`, `peek()`, `consume()`, `expect()`, `isAtEnd()`     | Done   |
 | 16   | Create `src/parser/index.ts` — `parse()` entry                                                   | Done   |
 | 17   | Create `src/parser/parse-template.ts` — `parseTemplate()` root                                   | Done   |
-| 18   | Create `src/parser/parse-primary.ts` — `parsePrimary()` literals, ident, parens                  |
+| 18   | Create `src/parser/parse-primary.ts` — `parsePrimary()` literals, ident, parens                  | Done   |
 | 19   | Create `src/parser/parse-unary.ts` — `parseUnary()`                                              |
 | 20   | Create `src/parser/parse-binary.ts` — `parseBinaryOp()` with precedence                          |
 | 21   | Create `src/parser/parse-logical.ts` — `parseLogical()`                                          |
